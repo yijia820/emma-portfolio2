@@ -1,0 +1,943 @@
+import { Locale } from "@/lib/i18n";
+
+type HeroContent = {
+  greeting: string;
+  name: string;
+  tagline: string;
+  intro: string;
+  resumeLabel: string;
+  emailLabel: string;
+  floatingCards: { label: string; value: string }[];
+};
+
+type SnapshotItem = {
+  label: string;
+  value: string;
+  detail: string;
+};
+
+type SiteContent = {
+  nav: {
+    home: string;
+    outputs: string;
+    beyondResume: string;
+    resume: string;
+  };
+  home: {
+    hero: HeroContent;
+    snapshot: {
+      eyebrow: string;
+      title: string;
+      description: string;
+      items: SnapshotItem[];
+    };
+    whatIBring: {
+      eyebrow: string;
+      title: string;
+      description: string;
+      cards: { title: string; text: string }[];
+    };
+    skills: {
+      eyebrow: string;
+      title: string;
+      description: string;
+      groups: { title: string; tools: string[] }[];
+    };
+    featuredOutputs: {
+      eyebrow: string;
+      title: string;
+      description: string;
+      cta: string;
+      items: {
+        title: string;
+        meta: string;
+        context: string;
+        whatIDid: string;
+        highlight?: string;
+        material: string;
+      }[];
+    };
+    futureMentor: {
+      envelopeLabel: string;
+      hint: string;
+      salutation: string;
+      opening: string[];
+      standout: string;
+      promiseIntro: string;
+      promises: {
+        title: string;
+        body: string[];
+      }[];
+      closing: string;
+      signature: string;
+    };
+    contact: {
+      eyebrow: string;
+      title: string;
+      description: string;
+      email: string;
+      emailLabel: string;
+      wechatLabel: string;
+      wechatId: string;
+      phoneLabel: string;
+      phoneId: string;
+    };
+  };
+  outputs: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    projects: {
+      title: string;
+      context: string;
+      role: string;
+      actions: string;
+      highlight: string;
+      material: string;
+    }[];
+  };
+  beyondResume: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    careerSummary: {
+      intro: string;
+    };
+    howIWork: {
+      title: string;
+      intro: string;
+      points: {
+        title: string;
+        text: string;
+        example?: string;
+      }[];
+      conclusion: string;
+    };
+    howILearn: {
+      title: string;
+      intro: string;
+      methods: { title: string; text: string }[];
+      masterNewField: {
+        title: string;
+        subtitle: string;
+        steps: {
+          step: string;
+          title: string;
+          text: string;
+          hasBooks?: boolean;
+          books?: {
+            title: string;
+            href: string;
+          }[];
+          hasCase?: boolean;
+          caseStudy?: {
+            title: string;
+            background: string;
+            strategy: string[];
+            results: string;
+            takeaways: string[];
+          };
+        }[];
+      };
+    };
+    teamRoles: {
+      title: string;
+      roles: {
+        role: string;
+        text: string;
+        example: string;
+      }[];
+      feedbackTitle: string;
+      feedback: {
+        label: string;
+        text: string;
+      }[];
+    };
+    strengthsWeaknesses: {
+      title: string;
+      strengths: {
+        intro: string;
+        items: { title: string; text: string }[];
+      };
+      weaknesses: {
+        items: { title: string; text: string }[];
+      };
+    };
+    favorites: {
+      title: string;
+      book: {
+        title: string;
+        author: string;
+        description: string;
+      };
+      movie: {
+        title: string;
+        director: string;
+        description: string;
+      };
+    };
+    acrossCultures: {
+      eyebrow: string;
+      title: string;
+      intro: string[];
+      note: string;
+      places: string[];
+    };
+    hobbies: {
+      title: string;
+      podcast: {
+        title: string;
+        description: string;
+        highlights: string[];
+        items: {
+          title: string;
+          description: string;
+        }[];
+      };
+      soloTravel: {
+        title: string;
+        description: string;
+      };
+    };
+  };
+};
+
+export const siteContent: Record<Locale, SiteContent> = {
+  en: {
+    nav: {
+      home: "Home",
+      outputs: "Outputs",
+      beyondResume: "Beyond Resume",
+      resume: "Download Resume",
+    },
+    home: {
+      hero: {
+        greeting: "Hi, I'm",
+        name: "Yijia Sun",
+        tagline: "Thank you for visiting my website.\nThis site has two parts, Home and Beyond Resume. They focus on different things, but to me both matter. Feel free to explore. I hope this site helps me step off the page, feel more real, and say hi to you properly.",
+        intro:
+          "I care about how people think in specific situations, what they need, and where problems begin to appear. I hope to turn that understanding into clearer judgment, smoother experiences, and work that can genuinely move forward. My background in sociology, especially digital social science, has deeply shaped both my user insight and my ability to collaborate with people. It also pushes me to keep up with emerging technologies and learn how to use AI to explore and solve problems.",
+        resumeLabel: "Download Resume",
+        emailLabel: "Email Me",
+        floatingCards: [
+          { label: "GPA", value: "3.89 / 4.00" },
+          { label: "Rank", value: "1st in Major" },
+          { label: "English", value: "IELTS 7.5" },
+        ],
+      },
+      snapshot: {
+        eyebrow: "Snapshot",
+        title: "A quick view of what I have built so far.",
+        description: "This section stays concise for now. We can refine each stat card with you next.",
+        items: [
+          { label: "Academic", value: "GPA 3.89 / 4.00", detail: "Ranked 1st in major." },
+          { label: "Recognition", value: "First-class Scholarship for Two Consecutive Years", detail: "2024-2025 · 2025-2026." },
+          { label: "Language", value: "IELTS 7.5", detail: "English used comfortably in daily work communication." },
+          { label: "Projects", value: "5+ project experiences", detail: "Across user insight, product thinking, and execution." },
+        ],
+      },
+      whatIBring: {
+        eyebrow: "What I Bring",
+        title: "Three strengths I want the site to communicate clearly.",
+        description: "Working draft only. We will confirm each card one by one before finalizing it.",
+        cards: [
+          {
+            title: "User Insight",
+            text: "My background in sociology has given me strong training in surveys, interviews, focus groups, observation, and both qualitative and quantitative analysis. I pay attention to how users move through real situations, where friction appears, and what kind of improvement is truly useful to them. In project work, I try to stay close to real people and real contexts, then turn that understanding into suggestions that can actually be applied.",
+          },
+          {
+            title: "Data Sense",
+            text: "I have solid analytical ability and I am good at turning data into practical judgment. In past projects, I have combined competitor research, user behavior signals, and growth analysis to help teams find clearer directions and more effective actions. I am comfortable with tools such as Python, SQL, and SPSS, but more importantly, I use methods like word frequency and sentiment analysis to understand what kinds of user changes and decision opportunities the data is really pointing to.",
+          },
+          {
+            title: "Collaboration",
+            text: "I write and communicate well, and I have strong execution. In team settings, I try to connect user insight, product thinking, and execution needs, while actively bringing information together and coordinating resources so work can move from discussion into action. Whether I am working with product, operations, or technical teammates, I aim to communicate clearly and reliably, and help things keep moving forward.",
+          },
+        ],
+      },
+      skills: {
+        eyebrow: "Skills",
+        title: "Tools and methods I use in study and project work.",
+        description: "These groups are easy to edit later. We can add, remove, or reorder tools after you confirm them.",
+        groups: [
+          { title: "Research & User Understanding", tools: ["Surveys", "1-on-1 interviews", "Focus groups", "Qualitative analysis", "Quantitative testing", "User observation"] },
+          { title: "Data & Analysis", tools: ["Excel", "Python", "SQL", "RStudio", "SPSS", "Jamovi", "MAXQDA", "Tableau"] },
+          { title: "Language & Communication", tools: ["IELTS 7.5", "Fluent English", "Cross-cultural communication"] },
+          { title: "Content & Visual Expression", tools: ["Canva", "CapCut", "Photoshop", "Presentation design"] },
+          { title: "AI-assisted Workflow", tools: ["ChatGPT", "NotebookLM", "Gemini", "Trae", "Youmind", "Coze"] },
+          { title: "Collaboration Tools", tools: ["Office (PowerPoint, Excel, etc.)", "Feishu", "DingTalk"] },
+        ],
+      },
+      featuredOutputs: {
+        eyebrow: "Featured Outputs",
+        title: "Internships & Projects",
+        description: "Each card stays concise on the homepage, with a fuller version available on the Outputs page.",
+        cta: "View All Outputs",
+        items: [
+          {
+            title: "AI Agent Platform Early-stage Strategy",
+            meta: "AI职小盒 · Growth Operations · Jan 2026 - Mar 2026",
+            context: "Supported the 0-to-1 cold start of an AI Agent collaboration platform during early beta and community setup.",
+            whatIDid: "Researched competing products and community growth models, and helped define three early channels: Xiaohongshu and WeChat content, offline hackathons, and referral through Agent digital business cards.",
+            highlight: "Helped turn a broad early-stage growth problem into a clearer channel strategy, brought in the first batch of beta users, and supported the platform's initial community foundation.",
+            material: "Placeholder for future image or file.",
+          },
+          {
+            title: "AI-powered TCM Service Experience Optimization",
+            meta: "Shandong Health Group · Store User Operations · Jan 2026 - Feb 2026",
+            context: "Worked on the rollout of the group's AI-based TCM constitution identification device in outpatient clinics, focusing on optimizing the user experience and operational process.",
+            whatIDid: "Went into the clinic, followed the full user journey, identified three experience breakpoints, supported SOP design, and collected more than 20 pieces of early user feedback.",
+            highlight: "Translated early user insight into optimization suggestions, SOP support, and feedback directions that were adopted in later iterations.",
+            material: "Placeholder for future image or file.",
+          },
+          {
+            title: "AI Mental Health App UX Optimization",
+            meta: "User Operations · May 2025 - Aug 2025",
+            context: "Focused on the uneven trust and empathy experience in AI mental health applications, and explored how user experience could be improved through human-AI interaction research.",
+            whatIDid: "Designed user experiments around different empathy strategies, used a psychological support chatbot built on Coze as the interaction carrier, and organized tests with 15 target users.",
+            highlight: "Identified key factors influencing trust and translated the findings into UX optimization principles around emotional safety, role boundaries, and recommendation design.",
+            material: "Placeholder for future image or file.",
+          },
+          {
+            title: "AIGC User Demand Analysis",
+            meta: "User Research · Apr 2025 - May 2025",
+            context: "Observed how AIGC technology was changing public perceptions of creative value by analyzing comment trends on Suno AI-related videos on Bilibili.",
+            whatIDid: "Selected five Suno AI videos with the most concentrated discussion, processed more than 2,000 raw comments, and used word frequency analysis and LDA topic modeling to cluster viewpoints into four themes.",
+            highlight: "Mapped user emotions and latent needs around AI music, and identified key tensions in market education and user acceptance for AI creative product community strategy.",
+            material: "Placeholder for future image or file.",
+          },
+          {
+            title: "Caffeine Awareness Campus Communication",
+            meta: "User Research · Oct 2025 - Nov 2025",
+            context: "Focused on the problem that university students often consume excessive caffeine under academic pressure while lacking enough health awareness, and carried out a campus health communication project.",
+            whatIDid: "Collected data from 320 students through surveys and focus groups, built a clearer user profile, and planned communication content around safe intake levels and health risks.",
+            highlight: "Supported channel and content decisions with user research and found that around 80% of respondents said they would pay more attention to controlling caffeine intake after the campaign.",
+            material: "Placeholder for future image or file.",
+          },
+        ],
+      },
+      futureMentor: {
+        envelopeLabel: "To My Future Mentor",
+        hint: "Click to open",
+        salutation: "Hello, my future mentor / HR, and thank you so much for taking the time to visit my website.",
+        opening: [
+          "There is always some uncertainty behind every meaningful meeting between people. If you would like to know a little more about me and make sure I can be a reliable intern, you can keep browsing this website. I hope it can help you feel reassured."
+        ],
+        standout: "I am the right person.",
+        promiseIntro: "As an intern, I understand your expectations and concerns, so I will make sure I perform well in the following aspects:",
+        promises: [
+          {
+            title: "First, I will actively align on expectations and requirements:",
+            body: [
+              "When I face a new task, I first confirm the goal, priority, deliverable format, and timeline. If the task is vague, I will ask directly or put together an initial framework first. Pretending to understand something and only discovering at the end that the direction is off is simply not my style."
+            ]
+          },
+          {
+            title: "Also, I am very willing to receive direct feedback",
+            body: [
+              "I am not afraid of being pointed out. In fact, I would rather have people point things out, because I have 100% motivation to improve and a strong desire to learn new things. If something is not good enough, why it is not good enough, and how I should improve it next time, you can tell me directly. I may quietly digest it first, but I will absolutely revise and improve seriously according to the feedback. I will not take feedback as denial."
+            ]
+          },
+          {
+            title: "In addition, I will make sure the work is accounted for and my words lead somewhere",
+            body: [
+              "I will complete the work assigned to me with quality and within expectations. 'The best' is the standard I hold myself to, whether in time management or attention to detail. I care a lot about the completeness of what I deliver. Even if it is only a small task, I will still try to do it as well as possible within the required time. Without exaggeration, this is also a big reason why I have achieved full marks in all my major courses over the past three years."
+            ]
+          },
+          {
+            title: "Lastly, I will definitely be an intern who becomes easier and easier to mentor",
+            body: [
+              "I definitely still have many immature parts right now, but I have a very clear growth path for myself: from needing guidance, to being able to independently own a module, to spotting problems in advance and helping move collaboration forward. I also have a strong habit of reflection and ownership, and I am already gradually building my life knowledge base in Feishu. As an intern, I also hope to build my own SOPs through this experience and gain real growth. If you are willing to give me real scenarios and real feedback, I will truly treasure that."
+            ]
+          }
+        ],
+        closing: "There are more sides of me in the “Beyond Resume” section of this website. You are very welcome to explore, and I also hope we can meet in the near future.",
+        signature: "Yijia Sun"
+      },
+      contact: {
+        eyebrow: "Contact",
+        title: "Nice to meet you",
+        description: "Open to conversations about products, users, research, or opportunities that value thoughtful execution",
+        email: "yjthebest0820@gmail.com",
+        emailLabel: "yjthebest0820@gmail.com",
+        wechatLabel: "WeChat",
+        wechatId: "N6409_W2156",
+        phoneLabel: "Phone",
+        phoneId: "17865710820",
+      },
+    },
+    outputs: {
+      eyebrow: "Outputs",
+      title: "Internships & Projects",
+      description: "Each card stays concise and scannable, with room for future detail or modal expansion.",
+      projects: [
+        { title: "AI Agent Platform Early-stage Strategy", context: "Supported the 0-to-1 cold start of an AI Agent collaboration platform, supporting early beta testing and community setup.", role: "AI职小盒 · Growth Operations · Jan 2026 - Mar 2026", actions: "Completed competing product and community growth model research, and based on the findings helped define three early growth directions: Xiaohongshu and WeChat content, offline hackathons, and referral through Agent digital business cards. Also supported early creator community building, seed user acquisition, campus ambassador outreach, and resource expansion.", highlight: "Helped turn a broad early-stage growth problem into a clearer channel strategy, brought in the first batch of beta users, and supported the platform's initial community foundation.", material: "Placeholder for future material." },
+        { title: "AI-powered TCM Service Experience Optimization", context: "Worked on the rollout of the group's AI-based TCM constitution identification device in outpatient clinics, focusing on optimizing user experience and operational processes.", role: "Shandong Health Group · Store User Operations · Jan 2026 - Feb 2026", actions: "To improve the first-time user experience, went into the clinic and followed the full user journey from constitution testing to report interpretation and health consultation, identifying three experience breakpoints through observation and interviews. Also participated in the user manual, broke operational actions into device guidance, report pre-processing, and physician coordination, and collected more than 20 pieces of early feedback through offline QR codes and short physician-assisted interviews.", highlight: "Identified issues such as high report comprehension barriers and weak handoff to physicians, and turned early user insight into optimization suggestions, SOP support, and feedback directions that were adopted in later iterations.", material: "Placeholder for future material." },
+        { title: "AI Mental Health App UX Optimization", context: "Focused on the uneven trust and empathy experience in AI mental health applications, and explored more suitable UX optimization directions through user experiments.", role: "User Operations · May 2025 - Aug 2025", actions: "Designed user experiments around different empathy strategies, using a psychological support chatbot built on Coze as the interaction carrier. Organized tests with 15 target users and collected feedback through semi-structured interviews, then analyzed the key factors shaping trust, emotional response, and overall experience.", highlight: "Identified user emotional state, response timing, and AI role boundaries as key factors influencing trust, and proposed UX principles such as prioritizing emotional safety, avoiding over-anthropomorphism, and building graded recommendation mechanisms.", material: "Placeholder for future material." },
+        { title: "AIGC User Demand Analysis", context: "Observed how AIGC technology was changing public perceptions of creative value by analyzing comment trends on Suno AI-related videos on Bilibili.", role: "User Research · Apr 2025 - May 2025", actions: "Selected five Suno AI videos with the most concentrated discussion based on views and comment volume, processed more than 2,000 raw comments, and built a cleaned analysis corpus. Then used word frequency analysis and LDA topic modeling to cluster the discussion into four themes: originality concerns, technical amazement, industry anxiety, and collaboration expectations.", highlight: "Mapped the emotions and latent needs behind different viewpoints, outlined an early-stage user perception landscape around AI music, and identified key tensions in market education and user acceptance for AI creative product community strategy.", material: "Placeholder for future material." },
+        { title: "Caffeine Awareness Campus Communication", context: "Focused on the problem that university students often consume excessive caffeine under academic pressure while lacking enough health awareness, and carried out a campus health communication project.", role: "User Research · Oct 2025 - Nov 2025", actions: "Designed and distributed surveys and organized focus group interviews to collect data from 320 students on intake habits, motivations, and information channels. Based on the findings, summarized the target group as students facing high exam pressure, irregular routines, and limited health knowledge, and identified social media, short videos, and offline activities as key channels. Then helped plan communication content around safe intake levels and health risks, using short videos, posters, and campus activities as the main formats.", highlight: "Built a clearer target user profile for later communication, supported channel and content decisions, and through participation, engagement data, and feedback surveys found that around 80% of respondents said they would pay more attention to controlling caffeine intake after the campaign.", material: "Placeholder for future material." },
+      ],
+    },
+    beyondResume: {
+      eyebrow: "Beyond Resume",
+      title: "Jumping off the page, I want to show you how I think, how I learn, and what I find worth sharing.",
+      description: "",
+      careerSummary: {
+        intro: "Through these two internships, I have accumulated abilities in both growth strategy design and user experience optimization. But this is far from enough for me:",
+      },
+      howIWork: {
+        title: "You might ask, why does a Sociology student want to do Growth and Operations?",
+        intro: "Actually, I believe sociology and user operations are highly compatible. This is not a limitation, but my advantage.",
+        points: [
+          {
+            title: "1. Sociology helps me understand users better",
+            text: "The core of sociology is studying human behavior and social phenomena, and the core of user operations is studying user behavior. Systematic sociological training gives me deeper user insights. I analyze user behavior from a sociological perspective—such as social identity, conformity, and social networks—focusing on their true needs rather than surface demands.",
+            example: "For example, during my internship at Shandong Health Group, I noticed many users were skeptical about the AI TCM device—not because the technology wasn't good enough, but due to a lack of trust. Behind this is the 'authority effect' and 'conformity' in social psychology. So I suggested introducing the company's background during the waiting period (authority effect) and showing success cases from other users (conformity), which successfully increased user trust."
+          },
+          {
+            title: "2. Transferring sociological methodology to operations",
+            text: "Through my undergraduate studies, I have become proficient in qualitative research methods, such as in-depth interviews, surveys, focus groups, and ethnography, which translate perfectly into user interviews and observation skills. Additionally, quantitative research methods like surveys, data analysis, and statistical modeling can be directly applied to user research and data analysis.\n\nFrom macro to micro, **systematic thinking from structure to individual** also allows me to comprehensively consider everything from growth strategies to execution details.",
+            example: "For example, at Shandong Health Group, I used the 'shadowing' observation method (derived from sociological participant observation) to track the entire user journey, discovering 3 critical experience breaking points. This method uncovers real problems far better than a simple survey."
+          },
+          {
+            title: "3. I want to create practical value, not just stay in theory",
+            text: "While academic research in sociology is highly valuable, I found that I prefer applying theories to practice to solve real-world problems. User operations is the best application scenario for sociological theory: I can analyze user behavior with sociological theories, collect feedback with sociological methods, and ultimately influence behavior through operational strategies."
+          },
+          {
+            title: "4. Digital Social Science gives me a hybrid advantage",
+            text: "I understand both users (Sociology) and data (Data Analysis): I can use qualitative methods to deeply understand users, and I can use quantitative methods to verify hypotheses (SQL, SPSS, Python, R). This hybrid background is highly valuable in user operations.",
+            example: "Many operations professionals only look at data without understanding user psychology, while many product managers understand users but lack data analysis skills. I can combine both to make better decisions."
+          }
+        ],
+        conclusion: "This is why I chose Growth Operations as my career direction: it is the best application scenario for sociological theory, and it is where I can create the most value."
+      },
+      howILearn: {
+        title: "How I Learn",
+        intro: "If you worry about whether I can adapt to a new environment and pick up things quickly:",
+        methods: [
+          {
+            title: "Learning by Doing",
+            text: "I believe the best way to learn is through practice. When I wanted to learn user growth, I didn't just read theory—I took a growth operations internship at AI职小盒. To learn UX optimization, I worked on the frontline at Shandong Health Group. I learn as I go: researching, asking questions, testing, and iterating in real-world scenarios."
+          },
+          {
+            title: "Case Studies",
+            text: "I extract actionable methods by studying successful examples. During my internship, I analyzed the growth models of over 10 competitors to define three main growth channels. I regularly read business cases, break down their underlying logic, and document what can be transferred to my own projects in my personal knowledge base."
+          },
+          {
+            title: "Learning from Others",
+            text: "I actively seek advice from experienced people to quickly grasp key information. I observe the working methods and thinking logic of my leaders and colleagues, join professional communities, and attend industry events to exchange ideas with peers."
+          }
+        ],
+        masterNewField: {
+          title: "How to Master a New Field?",
+          subtitle: "Taking my journey in User Growth / Operations as an example:",
+          steps: [
+            {
+              step: "Step 1",
+              title: "Build the Framework",
+              text: "I start by quickly reading 1-2 classic books to understand core concepts and build a foundational framework.",
+              hasBooks: true,
+              books: [
+                {
+                  title: "Inspire Lives",
+                  href: "https://my.feishu.cn/wiki/YwDCwISuiiJSm3k0AlwcMVCrnvg?from=from_copylink"
+                },
+                {
+                  title: "User Growth on the Frontline",
+                  href: "https://my.feishu.cn/wiki/TmsawTkatigy9HkTuzWcabEWnVh?from=from_copylink"
+                }
+              ]
+            },
+            {
+              step: "Step 2",
+              title: "Study the Cases",
+              text: "I research practical strategies used by different companies and extract actionable methods.",
+              hasCase: true,
+              caseStudy: {
+                title: "A Brand I Love: Babycare — Human-centric Long-termism",
+                background: "Fierce competition in the maternal and infant market.",
+                strategy: [
+                  "Product Development: Starting from 'meeting all the needs of a specific group' (building a demographic brand rather than a category brand).",
+                  "Marketing Returns to Humans: Marketing that doesn't bring direct financial returns can also be successful (e.g., setting up the 'White Shell Care Fund' for painless childbirth subsidies, non-sales livestreams focused on parenting knowledge, 24-hour parenting consultation, 200+ nursing rooms, and campaigns to 'remove labels' from parents).",
+                  "Viral Campaign: 'Maternal love doesn't need to be proven by pain' went viral."
+                ],
+                results: "Despite the dual challenges of the pandemic and a declining birth rate, sales continued to increase. They built deep user trust and captured the mindshare of their target audience.",
+                takeaways: [
+                  "Altruism! The goal isn't just to make money, but to make the customer's life better.",
+                  "Building trust = the best sales strategy.",
+                  "First empathize and speak up to build trust, then natural conversion will follow."
+                ]
+              }
+            },
+            {
+              step: "Step 3",
+              title: "Practice & Reflect",
+              text: "I apply these methods in actual projects, adjust them based on real feedback, and build my own knowledge system. Most importantly, I reflect and summarize after every project to extract reusable methods."
+            }
+          ]
+        }
+      },
+      teamRoles: {
+        title: "The Role I Usually Play in a Team",
+        roles: [
+          {
+            role: "Leader",
+            text: "In group assignments or project presentations, I often become the team lead, or simply the person who keeps things moving forward. I usually begin by clarifying the task, aligning on the goal and the expected deliverable, then dividing the work based on each person's strengths. I also keep track of progress and step in when disagreements appear, so the team can keep moving in the same direction.",
+            example: "For example, our group work in major-related courses consistently received A grades."
+          },
+          {
+            role: "Coordinator",
+            text: "In situations that involve cross-team collaboration or resource coordination, I often take on the role of the coordinator. I try to make sure information is passed clearly, progress stays visible, and different sides remain aligned. When people have different understandings or priorities, I usually step in to help reconnect everyone and move the project forward.",
+            example: "During my internship at AI职小盒, I needed to coordinate with the strategy lead, the development lead, and the growth lead to push the seed user plan forward. I used a Gantt chart to track progress and keep everyone aligned."
+          },
+          {
+            role: "Executor",
+            text: "When the task and goal are already clear, I can also focus very steadily on execution. I care about finishing work on time and with quality. I also like to give timely feedback on progress, surface issues early, and suggest improvements when I notice something that could work better.",
+            example: "During my internship at Shandong Health Group, my main work was user experience optimization and SOP building. While focusing on execution, I also actively raised suggestions for improvement."
+          }
+        ],
+        feedbackTitle: "How Teammates Usually Describe Me",
+        feedback: [
+          { label: "Responsible", text: "If something is given to me, I will make sure it gets done on time." },
+          { label: "Thoughtful", text: "I often bring in new ideas or practical suggestions for improvement." },
+          { label: "Easy to communicate with", text: "I can express my thinking clearly, and I also listen carefully to others." }
+        ]
+      },
+      strengthsWeaknesses: {
+        title: "Strengths & Weaknesses",
+        strengths: {
+          intro: "Three words that describe me: Curious, grounded, and an extremely strong planner",
+          items: [
+            { title: "Curious", text: "I stay curious about new things and enjoy exploring unfamiliar areas, which helps me learn quickly and adapt to new environments. For example, I actively learn and use AI tools. I also keep up with the latest AI developments, such as newly released models and products. This portfolio itself was built with Trae. Rather than getting stuck in AI anxiety, I would rather learn to use these tools well and become more effective in my work." },
+            { title: "Grounded", text: "I do what I say I will do, and that has helped me build trust in teams. I also take responsibility for the details in what I produce. Honestly, polishing details is something I really enjoy. GPA does not explain everything, but every 0.01 point reflects my carefulness, seriousness, and ability to execute." },
+            { title: "An extremely strong planner", text: "I have my own SOP for time planning. Beyond the basic urgent-important matrix, I mark all deadlines in my planner before each semester begins, then break them down into smaller tasks and specific time nodes, so that I can finish things early and still keep the quality high." },
+          ],
+        },
+        weaknesses: {
+          items: [
+            { title: "Sometimes I focus too much on doing things well instead of starting quickly", text: "I can be quite demanding of myself, and sometimes spend too much time on details. In projects, I may polish non-core parts repeatedly because I want the result to be better, but that can slow overall progress. I now remind myself that many situations require fast iteration: start first, test early, and improve along the way. After noticing this, I try to use MVP thinking by finishing the core part first, then refining the details, while also setting time limits to avoid over-focusing on small things." },
+            { title: "Sometimes I am not firm enough", text: "In team discussions, when my view differs from others, I sometimes compromise too early instead of holding my ground. That can mean missing a good idea. After realizing this, I have been learning to express my views more confidently and support them with data and logic. At the same time, I still want to stay open-minded, but be more willing to stand firm on important questions." },
+          ],
+        },
+      },
+      favorites: {
+        title: "A Book & A Movie I Love",
+        book: {
+          title: "Why Fish Don't Exist",
+          author: "Lulu Miller",
+          description: "This is a unique non-fiction book that traces the life of 19th-century ichthyologist David Starr Jordan. Even after the San Francisco earthquake destroyed his entire specimen collection, he relentlessly rebuilt his classification system. What struck me most is the philosophical question it raises: modern biology has proven that a tuna is actually more closely related to a human than to a shark—meaning scientifically speaking, \"fish\" do not exist. It made me realize that many classifications we take for granted are just our attempts to make the world look orderly.\n\nThis deeply inspired my approach to user operations. We often categorize people as \"new,\" \"active,\" or \"churned\" users, but we must be careful not to oversimplify. We need to see the real people and real needs behind the labels. It also taught me to accept uncertainty: instead of obsessing over perfect order, it is better to stay open and flexible in the face of chaos."
+        },
+        movie: {
+          title: "Soul",
+          director: "Pete Docter",
+          description: "This Pixar film tells the story of Joe, a middle school music teacher dreaming of becoming a jazz musician. After an accident sends him to the \"Great Before,\" he tries to help a cynical soul, \"22,\" find her spark.\n\nJoe always believed his life would only have meaning once he reached his dream stage. Yet, after achieving it, he felt empty. He eventually realizes that the meaning of life isn't just about finding one \"great purpose\"—it is about enjoying every present moment, like the falling leaves, the taste of pizza, or the rhythm of music. This movie made me rethink the relationship between the \"goal\" and the \"process.\" Goals are important, but enjoying the journey is equally vital. It also validated my career choice: I chose user operations not just to hit a grand target, but because I genuinely enjoy the process of connecting with users, solving real problems, and finding everyday meaning in making experiences better."
+        }
+      },
+      acrossCultures: {
+        eyebrow: "Across Cultures",
+        title: "Across Cultures",
+        intro: [
+          "I have studied, exchanged, and lived in Hong Kong, Singapore, France, and the UK. Through these experiences, I also gained friendships that I believe I will treasure for life.",
+          "These experiences made me realize that what really matters in cross-cultural communication is often not just switching languages, but understanding the other person's cultural context, including what feels proactive and what feels polite.",
+          "So when I work with people from different backgrounds, I tend to prepare in advance, think from their perspective, and understand their ways of expression and cultural habits first. For any global-facing business, my advantage is not only English ability, but also my adaptability to different contexts, users, and teams."
+        ],
+        note: "What I bring is not only English, but also adaptability across people and contexts.",
+        places: ["Hong Kong", "Singapore", "France", "UK"]
+      },
+      hobbies: {
+        title: "A Few Things I Genuinely Enjoy",
+        podcast: {
+          title: "Podcasts",
+          description: "I enjoy podcasts about business, the humanities, and technology. They let me keep learning while commuting or exercising, and the conversational format helps me hear different perspectives colliding through sound.\n\nI have listened for around 400 hours so far. Beyond relaxation, podcasts are an important way for me to keep learning: they help me build business thinking, stay aware of industry changes, pick up different ways of thinking, and even keep practicing English in everyday life.",
+          highlights: ["Around 400 listening hours", "Business · Humanities · Tech", "Learning on the go"],
+          items: [
+            {
+              title: "What's New",
+              description: "Lately, I especially enjoy Startup Insider and WebTalk-style shows that help me stay close to technology, products, and business signals."
+            },
+            {
+              title: "Daily Signal",
+              description: "A quick morning episode helps me stay sensitive to new developments in technology and business."
+            },
+            {
+              title: "Deeper Thinking",
+              description: "I also like more reflective shows that look at society and human questions through economics and everyday life."
+            }
+          ]
+        },
+        soloTravel: {
+          title: "Solo Travel",
+          description: "I also really enjoy traveling alone. I have visited cities like Quanzhou and Shantou and tried to experience their pace of life and cultural atmosphere. Although I also travel with friends and family, solo travel often gives me more in return. It makes it easier to talk to local people, and it gives me more space to observe, think, and notice the details of a place. I hope that in the future I can travel abroad alone and experience more cultures firsthand."
+        }
+      }
+    },
+  },
+  zh: {
+    nav: {
+      home: "首页",
+      outputs: "成果",
+      beyondResume: "简历之外",
+      resume: "下载简历",
+    },
+    home: {
+      hero: {
+        greeting: "Hi，这里是",
+        name: "孙艺嘉",
+        tagline: "感谢访问我的个人网站！\n这个网站包括首页和简历之外两部分，两部分侧重不同，但我觉得都很重要，您可以自由浏览，希望通过这个网站，我能更真实立体地跃出纸面，向您 say hi。",
+        intro: "我在意人在具体情境里怎么想、需要什么、又会在哪些地方遇到问题。\n\n我希望把这些理解转化为更清晰的判断、更顺畅的体验，以及真正能往前推进的工作。社会学的背景不仅让我习惯用更立体的视角去观察用户与协作网络，也驱使着我不断去拥抱前沿技术，比如学会如何借助 AI 更好地探索并解决问题。",
+        resumeLabel: "下载简历",
+        emailLabel: "邮件联系",
+        floatingCards: [
+          { label: "GPA", value: "3.89 / 4.00" },
+          { label: "排名", value: "专业第 1" },
+          { label: "英语", value: "IELTS 7.5" },
+        ],
+      },
+      snapshot: {
+        eyebrow: "概览",
+        title: "What I Achieve",
+        description: "学业表现与关键项目经历的简要概括。",
+        items: [
+          { label: "学业表现", value: "GPA 3.89 / 4.00", detail: "专业排名第 1。" },
+          { label: "奖项荣誉", value: "连续两年获得一等奖学金", detail: "2024-2025 · 2025-2026" },
+          { label: "语言能力", value: "IELTS 7.5", detail: "英语可作为日常工作语言使用。" },
+          { label: "项目经历", value: "5+ 个项目实践", detail: "覆盖用户洞察、产品思考与执行推进。" },
+        ],
+      },
+      whatIBring: {
+        eyebrow: "我能带来什么",
+        title: "What I Bring",
+        description: "我的三个核心优势",
+        cards: [
+          {
+            title: "懂用户",
+            text: "社会学背景让我系统接触过问卷、访谈、焦点小组、用户观察，以及定性和定量分析方法。我会关注用户在真实情境中的完整路径，留意问题具体出现在哪里，也会进一步判断什么样的优化对他们来说才是真正有用的。在做项目时，我希望自己既能贴近人和情境去理解问题，也能把这些理解转化成可以落地的建议。",
+          },
+          {
+            title: "懂数据",
+            text: "我具备扎实的数据分析能力，也擅长把数据转化为实际判断。在过往项目中，我会结合竞品研究、用户行为线索和增长分析，帮助团队找到更清晰的方向和更有效的动作。我熟悉 Python、SQL、SPSS 等工具，但比工具本身更重要的是，我会通过词频、情感分析等方式去判断数据背后真正反映了什么样的用户变化和决策机会。",
+          },
+          {
+            title: "懂沟通",
+            text: "我擅长写作沟通，并且执行力强。在团队合作里，我会把用户洞察、产品思路和执行需求尽量衔接起来，主动整合信息、协调资源，让工作从讨论真正走向落地。无论面对产品、运营还是技术伙伴，我都能够进行清晰可靠的沟通，真正推动事情往前走。",
+          },
+        ],
+      },
+      skills: {
+        eyebrow: "我掌握的技能和工具",
+        title: "What I Use",
+        description: "",
+        groups: [
+          { title: "研究与用户理解", tools: ["问卷", "一对一访谈", "焦点小组", "定性分析", "定量测试", "用户观察"] },
+          { title: "数据与分析", tools: ["Excel", "Python", "SQL", "RStudio", "SPSS", "Jamovi", "MAXQDA", "Tableau"] },
+          { title: "语言与沟通", tools: ["IELTS 7.5", "英语流利", "跨文化沟通"] },
+          { title: "内容与视觉表达", tools: ["Canva", "剪映", "Photoshop", "PowerPoint 设计"] },
+          { title: "AI 辅助工作流", tools: ["ChatGPT", "NotebookLM", "Gemini", "Trae", "Youmind", "Coze"] },
+          { title: "协作工具", tools: ["Office（PowerPoint、Excel 等）", "飞书", "钉钉等"] },
+        ],
+      },
+      featuredOutputs: {
+        eyebrow: "代表性成果",
+        title: "实习&项目经历",
+        description: "",
+        cta: "查看全部成果",
+        items: [
+          {
+            title: "AI Agent 平台早期策略",
+            meta: "AI 职小盒｜增长运营｜2026.01 - 2026.03",
+            context: "负责 AI Agent 协作平台从 0 到 1 的冷启动增长，支持产品内测与社区搭建。",
+            whatIDid: "完成竞品与社区增长模式调研，并根据调研结果梳理出线上内容、线下黑客松活动、Agent 数字名片裂变 3 个早期增长方向。",
+            highlight: "帮助团队把早期较分散的增长问题整理为更清晰的渠道策略，并引入首批内测用户，为后续社区基础打下第一步。",
+            material: "预留后续图片或文件位置。",
+          },
+          {
+            title: "AI 赋能中医服务体验优化",
+            meta: "山东健康集团｜门店用户运营｜2026.01 - 2026.02",
+            context: "参与集团 AI 中医体质辨识设备在门诊场景的落地，针对用户端体验与运营流程进行优化。",
+            whatIDid: "深入门诊现场跟踪完整用户路径，定位 3 个体验断点，并参与 SOP 搭建与 20 余条早期用户反馈收集。",
+            highlight: "将早期用户洞察转化为优化建议、SOP 支持和反馈方向，部分内容被后续迭代版本采纳。",
+            material: "预留后续图片或文件位置。",
+          },
+          {
+            title: "AI 心理健康 App UX 优化",
+            meta: "用户运营｜2025.05 - 2025.08",
+            context: "针对 AI 心理类应用中用户信任与共情体验参差不齐的问题，通过用户实验探索更合适的体验优化方向。",
+            whatIDid: "围绕不同共情策略设计用户实验，并以在 Coze 平台搭建的心理支持对话机器人作为交互载体，组织 15 名目标用户参与测试。",
+            highlight: "识别出影响信任的关键因素，并进一步提出情绪安全、角色边界和分级建议机制等 UX 优化原则。",
+            material: "预留后续图片或文件位置。",
+          },
+          {
+            title: "AIGC 用户需求分析",
+            meta: "用户调研｜2025.04 - 2025.05",
+            context: "为观察 AIGC 技术如何影响大众对创作价值的认知，对 B 站 Suno AI 相关视频评论进行趋势分析。",
+            whatIDid: "筛选 5 个讨论最集中的 Suno AI 视频，处理 2000 余条原始评论，并通过词频统计和 LDA 主题模型将观点归纳为 4 个方向。",
+            highlight: "梳理出 AI 音乐相关用户情绪与潜在需求，并指出市场教育与用户接纳的关键点，为 AI 创作类产品社区策略提供参考。",
+            material: "预留后续图片或文件位置。",
+          },
+          {
+            title: "咖啡因健康认知校园传播",
+            meta: "用户调研｜2025.10 - 2025.11",
+            context: "针对大学生在高压学习场景下咖啡因摄入过量但认知不足的问题，进行校园健康传播。",
+            whatIDid: "通过问卷与焦点小组收集 320 名学生的数据，构建目标用户画像，并策划以短视频、海报及校园活动为主的传播方案。",
+            highlight: "支持后续传播渠道与内容判断，并在效果评估中发现 80% 的反馈者表示之后会更注意控制咖啡因摄入。",
+            material: "预留后续图片或文件位置。",
+          },
+        ],
+      },
+      futureMentor: {
+        envelopeLabel: "致我未来的Mentor",
+        hint: "点击打开",
+        salutation: "您好呀，未来的mentor/HR哥哥姐姐，首先非常感谢愿意点进我的网站！",
+        opening: [
+          "人和人奇妙的相遇背后，总是有客观的的不确定性存在。如果您想多了解我一点，确保我是一个可靠的实习生，那您可以继续浏览这个网站，希望能让您放心："
+        ],
+        standout: "我就是那个对的人",
+        promiseIntro: "作为一个实习生，我明白您的诉求和担忧，因此我也会在确保在下面几个方面的出色表现：",
+        promises: [
+          {
+            title: "首先呢，我会主动对齐期待和要求：",
+            body: [
+              "面对一个新任务，我会先确认目标、优先级、交付形式和时间节点。如果任务很模糊，我会先直接问清楚，或者先整理一个初版框架。放心，不懂装懂到最后发现方向偏离并不是我的风格。"
+            ]
+          },
+          {
+            title: "而且，我非常愿意接收直接反馈",
+            body: [
+              "我不怕被指出、更希望被指出问题，因为我有100%的上进心和学习新知识的渴望。哪里不够好，为什么不够好，下一次应该怎么改您都可以直接告诉我，我可能会偷偷先消化一下，但我一定会按照要求认真修改提升，不会把反馈当成否定。"
+            ]
+          },
+          {
+            title: "另外，我会让工作有交代，说话有着落",
+            body: [
+              "交付给我的工作我会保质保量完成，the best是我的准则，不管是从时间管理还是细节质量上。我很在意交付的完整性。哪怕只是一个小任务，我也会在规定时间内做到最好，这就是我的个人习惯，不夸张地说，这也是我这三年以来，专业课全部满绩的很大的一个原因。"
+            ]
+          },
+          {
+            title: "最后呢，我一定会是一个越带越省心的实习生",
+            body: [
+              "我现在肯定还有很多不成熟的地方，但我对我自己有清晰的成长路径要求：从需要被指导，到能独立负责一个模块，再到能提前发现问题、推动协作。并且我有很强的复盘意识和ownership，我现在已经在逐步搭建我的飞书人生知识库啦。而且作为实习生，我也希望在这段经历中沉淀属于我的SOP，真的获得的成长。如果您愿意给我真实场景和真实反馈，我会非常珍惜！"
+            ]
+          }
+        ],
+        closing: "这个网站中“简历之外”这个板块有我的更多面，欢迎了解，也希望我们在不远的未来见面！",
+        signature: "孙艺嘉"
+      },
+      contact: {
+      eyebrow: "联系我",
+      title: "很高兴认识你",
+      description: "欢迎交流产品、用户、研究或任何重视思考与执行的机会",
+      email: "yjthebest0820@gmail.com",
+      emailLabel: "yjthebest0820@gmail.com",
+      wechatLabel: "WeChat",
+      wechatId: "N6409_W2156",
+      phoneLabel: "Phone",
+      phoneId: "17865710820",
+    },
+  },
+    outputs: {
+      eyebrow: "成果",
+      title: "实习&项目经历",
+      description: "每张卡片先保持简洁易读，后面可以继续展开成更完整的细节页或弹窗。",
+      projects: [
+        { title: "AI Agent 平台早期策略", context: "负责 AI Agent 协作平台从 0 到 1 的冷启动增长，支持产品内测与社区搭建。", role: "AI 职小盒｜增长运营｜2026.01 - 2026.03", actions: "完成竞品与社区增长模式调研，根据调研结果将增长渠道确定为线上小红书 / 公众号、线下黑客松活动与 Agent 数字名片裂变三大方向。同时参与早期创作者社区搭建、种子用户获取、校园大使渠道拓展与资源拓展。", highlight: "帮助团队把早期较分散的增长问题整理为更清晰的渠道策略，引入首批内测用户，并为平台后续社区基础打下第一步。", material: "预留后续材料位置。" },
+        { title: "AI 赋能中医服务体验优化", context: "参与集团 AI 中医体质辨识设备在门诊场景的落地，针对用户端体验与运营流程进行优化。", role: "山东健康集团｜门店用户运营｜2026.01 - 2026.02", actions: "为提升用户首次使用体验，深入门诊现场，跟踪梳理“体质检测 - 报告解读 - 健康咨询”的完整用户路径，通过观察用户操作、访谈收集初期反馈，定位了 3 个体验断点。同时参与制定使用手册，将运营动作拆解为设备引导、报告预处理、医师协同等环节，并通过线下反馈二维码、协助医师进行简短访谈等方式，累计收集 20 余条早期有效反馈。", highlight: "识别出“报告理解门槛高”“与医师衔接不畅”等关键问题，并将早期用户洞察转化为优化建议、SOP 支持和反馈方向，部分内容被后续迭代版本采纳。", material: "预留后续材料位置。" },
+        { title: "AI 心理健康 App UX 优化", context: "针对 AI 心理类应用中用户信任与共情体验参差不齐的问题，通过用户实验研究人机互动中的关键影响因素，并探索更合适的体验优化方向。", role: "用户运营｜2025.05 - 2025.08", actions: "围绕不同共情策略设计用户实验，并以在 Coze 平台搭建的心理支持对话机器人作为交互载体，组织 15 名目标用户参与测试，通过半结构化访谈收集体验反馈。结合交互过程与访谈材料，分析影响用户信任、情绪回应感受和整体体验的关键因素。", highlight: "识别出用户情绪状态、回应时机和 AI 角色边界是影响信任的关键因素，并进一步提出“情绪安全优先、避免过度拟人化、建立分级建议输出机制”等 UX 优化原则。", material: "预留后续材料位置。" },
+        { title: "AIGC 用户需求分析", context: "为观察 AIGC 技术如何影响大众对创作价值的认知，对 B 站 Suno AI 相关视频评论进行趋势分析。", role: "用户调研｜2025.04 - 2025.05", actions: "以播放量和评论量为标准，筛选 5 个讨论最集中的 Suno AI 视频作为数据源，处理 2000 余条原始评论，并在去噪后形成高质量分析语料库。进一步通过词频统计和 LDA 主题模型聚类，将分散观点归纳为“原创性质疑、技术惊叹、行业焦虑、协作展望”四个方向。", highlight: "梳理出不同观点背后的用户情绪与潜在需求，绘制出 AI 音乐普及初期的用户认知图谱，并指出市场教育的主要矛盾与用户接纳的关键点，为 AI 创作类产品的社区策略提供参考。", material: "预留后续材料位置。" },
+        { title: "咖啡因健康认知校园传播", context: "针对大学生在高压学习场景下咖啡因摄入过量但认知不足的问题，进行校园健康传播。", role: "用户调研｜2025.10 - 2025.11", actions: "设计发放问卷、组织焦点小组访谈，系统收集 320 名学生的摄入习惯、动机与信息获取途径，并将目标人群画像总结为“考试压力大、作息不规律、健康知识薄弱”的学生群体，进一步明确其更依赖社交媒体、短视频及线下活动获取信息。在此基础上，策划以短视频、海报及校园活动为主的传播方案，内容侧重直观展示安全摄入量与风险。", highlight: "构建了更清晰的目标用户画像，支持后续传播渠道与内容策略判断，并通过活动参与人数、内容点击转发数据及反馈问卷进行效果评估。回收结果显示，80% 的反馈者表示之后会更注意控制咖啡因摄入。", material: "预留后续材料位置。" },
+      ],
+    },
+    beyondResume: {
+      eyebrow: "简历之外",
+      title: "跃出纸面，我还想让你看到我如何思考，如何学习，和值得展示的事",
+      description: "",
+      careerSummary: {
+        intro: "通过这两段实习，我既积累了增长策略设计的能力，又积累了用户体验优化的能力，但这对我来说还远远不够：",
+      },
+      howIWork: {
+        title: "你可能会问，为什么学社会学想来做增长和运营？",
+        intro: "其实我认为，社会学和用户运营是高度契合的，**这不是我的限制，而是我的优势**。",
+        points: [
+          {
+            title: "社会学让我更懂用户",
+            text: "社会学的核心是研究人的行为和社会现象，而用户运营的核心也是研究用户行为。系统的社会学训练让我有更深的用户洞察，我会从社会学视角分析用户行为（如社会认同、从众心理、社会网络等），关注用户的**真实需求**，而不是表面需求。",
+            example: "在山东健康集团实习时，我发现很多用户对 AI 中医设备存疑，不是因为技术不够好，而是因为信任度不足。这背后是社会心理学中的“权威效应”和“从众心理”。于是我建议在等待环节介绍云诊科技的背景（权威效应），展示其他用户的成功案例（从众心理），成功提升了用户信任度。"
+          },
+          {
+            title: "社会学的方法论迁移",
+            text: "经过本科阶段的学习后，我熟练应用定性研究方法（如深度访谈、问卷调查、焦点小组、民族志等），这些都可以直接转化为用户访谈、用户观察等技能；而定量研究方法（问卷调查、数据分析、统计建模）也可以转化为用户调研、数据分析。\n\n从宏观到微观，**从结构到个体的系统思维**，也让我能全面考虑到从增长策略到执行细节的方方面面。",
+            example: "在山东健康集团实习时，我采用了“影子用户”观察法（来自社会学的参与式观察），全程跟踪用户使用流程，发现了 3 个关键的体验断点。这种方法比简单的问卷调查更能发现真实问题。"
+          },
+          {
+            title: "我不想只停留在理论研究，我想创造实际价值",
+            text: "虽然社会学的学术研究很有价值，但我发现自己更喜欢将理论应用到实践中，解决真实的问题。而用户运营是社会学理论的最佳应用场景：我可以用社会学理论分析用户行为，用社会学方法收集用户反馈，最后结合运营策略影响用户行为。帮助产品更好地服务用户，同时也实现自己的职业价值。"
+          },
+          {
+            title: "数字社会科学的课程让我具备复合优势",
+            text: "我既懂用户，又懂数据：我可以用定性方法深入理解用户，也可以用定量方法验证假设（SQL, SPSS, Python, R）。",
+            example: "很多运营人只会看数据，不懂用户心理；很多产品人只懂用户，不会数据分析。而我可以将两者结合，做出更好的决策。"
+          }
+        ],
+        conclusion: "这也是为什么我选择增长运营作为我的职业方向：这是社会学理论最好的应用场景，也是我能够创造最大价值的地方。"
+      },
+      howILearn: {
+        title: "我如何学习",
+        intro: "如果你担心我不能快速上手，并适应新环境：",
+        methods: [
+          {
+            title: "做中学 (Learning by Doing)",
+            text: "我认为最好的学习方式是实践。比如想学用户增长，我不会先看一堆理论书，而是直接去 AI 职小盒做增长运营实习；想学体验优化，就去山东健康集团的门店一线。在做的过程中查资料、问他人、试错迭代，把理论和实际场景结合起来。"
+          },
+          {
+            title: "案例学习 (Case Study)",
+            text: "通过研究优秀案例提炼方法论。比如在实习期间，我研究了 10+ 个竞品的增长模式，提炼出三大增长渠道。我也会定期阅读商业案例，分析其背后的逻辑、生效场景以及可迁移性，并整理进个人知识库。"
+          },
+          {
+            title: "向他人学习 (Learning from Others)",
+            text: "主动向有经验的人请教以快速获取关键信息。在实习中，我会向 leader 和同事了解他们的工作方法与思考逻辑，也会加入专业社群、参加行业大会，与同行保持交流。"
+          }
+        ],
+        masterNewField: {
+          title: "如何快速入门一个全新领域？",
+          subtitle: "以我学习用户增长 / 运营为例：",
+          steps: [
+            {
+              step: "Step 1",
+              title: "建立框架",
+              text: "快速阅读 1-2 本经典书籍，建立基本认知，了解核心概念。",
+              hasBooks: true,
+              books: [
+                {
+                  title: "《种草》",
+                  href: "https://my.feishu.cn/wiki/YwDCwISuiiJSm3k0AlwcMVCrnvg?from=from_copylink"
+                },
+                {
+                  title: "《我在一线做用户增长》",
+                  href: "https://my.feishu.cn/wiki/TmsawTkatigy9HkTuzWcabEWnVh?from=from_copylink"
+                }
+              ]
+            },
+            {
+              step: "Step 2",
+              title: "研究案例",
+              text: "研究不同公司的实战策略，提炼可借鉴的方法论。",
+              hasCase: true,
+              caseStudy: {
+                title: "分享一个我喜欢的品牌 Babycare — 以人为本的长期主义",
+                background: "母婴品牌红海竞争",
+                strategy: [
+                  "产品开发：从“满足一类人的所有需求”出发（人群品牌而非品类品牌）",
+                  "营销回归人：不带来直接经济回报的营销也可能是成功的（建立“白贝壳关爱基金”、不卖货的直播间、24小时育儿咨询、200+母婴室、父母“撕标签”活动）",
+                  "传播事件：“母爱无需疼痛来证明”出圈"
+                ],
+                results: "疫情 + 出生率下降双重夹击下，销量持续增加，建立了用户对品牌的信任，并且抢占了人群的心智",
+                takeaways: [
+                  "利他利他利他！不是为了赚钱，而是让客户变好",
+                  "建立信任 = 最好的销售",
+                  "先共情发声建立信任，再自然转化"
+                ]
+              }
+            },
+            {
+              step: "Step 3",
+              title: "实践与复盘",
+              text: "在实际项目中应用学到的方法论，根据反馈调整优化，形成自己的知识体系。学理论时思考应用场景，做项目时灵活调用框架。最重要的是，每个项目结束后必须复盘总结，提炼出可复用的经验。"
+            }
+          ]
+        }
+      },
+      teamRoles: {
+        title: "我在团队中的角色",
+        roles: [
+          {
+            role: "领导者",
+            text: "在小组作业、项目汇报这类场景里，我经常会担任组长，或者成为那个负责把事情往前推进的人。我一般会先梳理任务要求，明确目标和交付标准，再根据每个人的优势分配任务，定期 check 进度。如果过程中出现分歧，我也会主动去协调，尽量让团队始终朝着同一个方向往前走。",
+            example: "例如，专业课里的小组作业，我们最后基本都拿到了 A。"
+          },
+          {
+            role: "协调者",
+            text: "在跨团队协作、资源整合这类事情里，我也常常会扮演协调者的角色。我会负责在不同的人之间把信息传递清楚，让节奏和进度尽量透明；如果大家的理解不一致，或者优先级不一样，我也会主动去对齐，帮助项目继续推进。",
+            example: "比如在 AI 职小盒实习时，我需要协调战略负责人、开发负责人和增长负责人，一起推动种子用户计划落地。我会用甘特图定期同步进度，确保大家始终对齐。"
+          },
+          {
+            role: "执行者",
+            text: "当任务和目标已经比较明确的时候，我也会很专注地进入执行状态。我会尽量按时按质完成任务，也会主动反馈进度和问题。如果在执行过程中发现还有可以优化的地方，我通常也会顺手把建议一起提出来。",
+            example: "比如在山东健康集团实习时，我的主要任务是优化用户体验和搭建 SOP。在认真执行的同时，我也会结合现场观察主动提出一些优化建议。"
+          }
+        ],
+        feedbackTitle: "团队成员对我的评价",
+        feedback: [
+          { label: "负责", text: "交给我的任务，我都会按时完成。" },
+          { label: "有想法", text: "我经常会提出新的思路，或者一些能真正落地的优化建议。" },
+          { label: "好沟通", text: "我能比较清楚地表达自己的想法，也愿意认真听别人怎么想。" }
+        ]
+      },
+      strengthsWeaknesses: {
+        title: "优点与不足",
+        strengths: {
+          intro: "三个词形容自己：好奇，踏实，超级大J人",
+          items: [
+            { title: "好奇", text: "我对新事物保持好奇，喜欢探索未知领域，这让我能够快速学习新知识，适应新环境。比如我会主动学习和使用 AI 工具。我一直关注 AI 的最新动态，比如最近发布了什么新模型、有什么新产品。现在看到的个人网站就是用 Trae 搭建的。与其陷入 AI 焦虑，不如主动掌握 AI 工具，让自己在工作中更高效。" },
+            { title: "踏实", text: "我承诺的事情一定会做到，这让我在团队中建立了良好的信誉。并且我能对我的产出细节负责，抠细节是我最爱的事情。虽然绩点没法说明一切，但是每个 0.01 分都是我用细致、认真和高执行力铸成的。" },
+            { title: "超级大J人", text: "在时间规划上面我也有自己的一套 SOP。除了最基本的按照重要紧急四象限分类，我在每学期开始前，会在日程本上标化所有 DDL，并且拆解成细小的任务和具体时间节点，确保任务能够在最早时间里高质量完成。" },
+          ],
+        },
+        weaknesses: {
+          items: [
+            { title: "有时候过于追求做好，而非开始行动", text: "我有时候对自己要求比较严格，会在细节上花太多时间。做项目时，也会在一些非核心的地方反复打磨，希望做到最好，但这样可能影响整体进度。现在我会提醒自己，很多场景更需要快速迭代，先开始、先验证，再逐步完善。意识到这个问题后，我会先用 MVP 思维完成核心部分，再优化细节，也会给自己设置时间限制，避免过度纠结。" },
+            { title: "有时不够坚定", text: "在团队讨论里，如果我的想法和别人不同，我有时候会先妥协，而不是坚持自己的判断，这样其实可能会错过一些好的想法。意识到这个问题后，我现在会更主动、更自信地表达自己的观点，也会尽量用数据和逻辑支撑判断。同时我依然希望保持开放，但在关键问题上会更注意坚持自己的立场。" },
+          ],
+        },
+      },
+      favorites: {
+        title: "我最喜欢的一本书 & 一部电影",
+        book: {
+          title: "《鱼不存在》",
+          author: "露露·米勒",
+          description: "这是一本很特别的非虚构作品，讲述了 19 世纪美国鱼类学家大卫·斯塔尔·乔丹的一生。即使经历了旧金山大地震、标本全部被毁，他依然坚持重建自己的鱼类分类系统。\n\n但这本书更让我震撼的是它背后的哲学探讨。现代生物学已经证明，金枪鱼和人类的亲缘关系，甚至比金枪鱼和鲨鱼更近——从科学意义上说，“鱼”这个分类根本不存在。很多时候，我们习以为常的分类，只是为了让世界看起来有序，而不是世界的真实样子。\n\n这对我的用户运营工作很有启发：我们常常试图给用户贴上“新用户”“活跃用户”或“流失用户”的标签，但警惕过度简化是必要的。我们要看到标签背后真实的人和具体的需求。同时，这本书也让我学会接受不确定性：与其执着于控制一切、追求完美秩序，不如学会在混乱中保持开放和灵活。"
+        },
+        movie: {
+          title: "《心灵奇旅》",
+          director: "彼特·道格特",
+          description: "电影讲述了梦想成为爵士乐手的中学音乐老师乔伊，在意外来到“生之来处”后，试图帮助对人生毫无兴趣的灵魂“22 号”寻找生命意义的故事。\n\n乔伊一直认为，只有登上梦想的舞台人生才有意义。但当他真的实现目标后，却感到了空虚。最终他发现，生命的意义不在于找到那个“伟大的目标”，而在于享受当下的每一个瞬间——比如落叶飘落、披萨的味道、音乐的律动。\n\n这部电影让我重新思考了“目标”与“过程”的关系。目标的确重要，但享受过程同样不可或缺。它也印证了我的职业选择：我选择用户运营，不只是为了某个宏大的目标，更是因为在这个过程中，我能真实地和人打交道，解决具体的问题，并从中感受到真实的快乐与意义。"
+        }
+      },
+      acrossCultures: {
+        eyebrow: "Across Cultures",
+        title: "跨文化交流",
+        intro: [
+          "我在香港、新加坡、法国和英国都有过学习、交流和生活经历，也在这些经历中收获了值得珍藏一生的友情。",
+          "这些经历让我感受到，跨文化沟通中真正重要的往往不止是语言的切换，更是需要理解对方的文化语境，比如什么算主动，什么算礼貌。",
+          "所以在和不同背景的人合作时，我会更习惯提前准备了解，多换位思考，也更愿意先理解对方的表达方式和文化习惯。因此，对于任何出海业务来说，我的优势不只是英语能力，也包括对不同语境、不同用户和不同团队的适应力。"
+        ],
+        note: "我能带去的，不只是英语能力，还有对不同语境、不同用户和不同团队的适应力。",
+        places: ["香港", "新加坡", "法国", "英国"]
+      },
+      hobbies: {
+        title: "我的爱好",
+        podcast: {
+          title: "听播客",
+          description: "我喜欢听商业、人文、科技类的播客，比如《声动早咖啡》《知行小酒馆》《西西弗高速》等。播客能让我在通勤、运动时也能学习，而且播客的对话形式让我听到不同视角的碰撞，让我通过声音媒介拓宽视野。\n\n到现在大概已经听了 400 小时左右。这也是我持续学习和成长的重要途径。除了消遣放松，我也会利用播客补充商业思维、了解行业动态和不同领域的思考方式，获得一些灵感，也能随时随地学英语。",
+          highlights: ["累计收听约 400 小时", "商业 · 人文 · 科技", "通勤和运动时持续输入"],
+          items: [
+            {
+              title: "最近比较喜欢",
+              description: "最近比较喜欢《声动早咖啡》和《知行小酒馆》。"
+            },
+            {
+              title: "声动早咖啡",
+              description: "我常常早上听，能快速了解科技和商业领域的最新动态，帮我保持行业敏感度。"
+            },
+            {
+              title: "知行小酒馆",
+              description: "它更偏人文和思考，主播会从经济视角讨论一些社会和人文问题，很有深度，也给我很多启发。"
+            }
+          ]
+        },
+        soloTravel: {
+          title: "Solo 旅行",
+          description: "我也很喜欢一个人旅行，去过泉州、汕头等城市，体验当地的生活节奏和文化氛围。虽然我也经常和朋友家人旅行，但一个人总是带给我更多收获，可能是因为更容易和当地人交流，也能更深入地观察和思考当地的人和事。希望以后能独自出国旅行，体验不同国家的文化。"
+        }
+      }
+    },
+  },
+};

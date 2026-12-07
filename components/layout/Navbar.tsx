@@ -31,7 +31,7 @@ export function Navbar({ locale }: NavbarProps) {
         <div className="flex items-center justify-end gap-3 md:gap-5 w-1/4">
           <LanguageToggle locale={locale} />
 
-          <Link href="/files/resume-placeholder.pdf" className="button-primary text-sm" target="_blank">
+          <Link href="/cv.pdf" className="button-primary text-sm" target="_blank">
             <Download className="h-4 w-4" />
             {nav.resume}
           </Link>

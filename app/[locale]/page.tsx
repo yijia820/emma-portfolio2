@@ -108,6 +108,14 @@ export default async function HomePage({ params }: PageProps) {
                   <span className="grid size-8 place-items-center rounded-full bg-[rgba(227,204,166,0.22)] text-[var(--color-sage-deep)]"><Globe size={16} aria-hidden /></span>
                   {locale === "zh" ? "我的跨文化经历" : "Across Cultures"}
                 </Link>
+                <Link
+                  href={`/${locale}/beyond-resume#growth-case`}
+                  className="group inline-flex items-center gap-3 rounded-full border border-[rgba(143,160,138,0.18)] bg-[rgba(255,251,246,0.88)] px-4 py-2.5 text-sm text-[var(--color-ink)] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[rgba(143,160,138,0.3)]"
+                >
+                  <span className="grid size-8 place-items-center rounded-full bg-[rgba(227,204,166,0.22)] text-[var(--color-sage-deep)]"><Sparkles size={16} aria-hidden /></span>
+                  {locale === "zh" ? "最近的一次增长实践" : "My latest growth experiment"}
+                  <ArrowRight className="size-4 text-[var(--color-sage-deep)] transition-transform group-hover:translate-x-0.5" aria-hidden />
+                </Link>
               </div>
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -475,6 +483,20 @@ export default async function HomePage({ params }: PageProps) {
                             aria-hidden
                           />
                         </a>
+                      </div>
+                    )}
+                    {item.caseLink && (
+                      <div>
+                        <Link
+                          href={`/${locale}${item.caseLink.href}`}
+                          className="group/link inline-flex items-center gap-2 text-sm font-medium text-[var(--color-sage-deep)] transition-colors hover:text-[var(--color-ink)]"
+                        >
+                          {item.caseLink.label}
+                          <ArrowRight
+                            className="size-4 transition-transform group-hover/link:translate-x-0.5"
+                            aria-hidden
+                          />
+                        </Link>
                       </div>
                     )}
                   </div>

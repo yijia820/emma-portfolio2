@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { GrowthCaseSection } from "@/components/beyond/GrowthCaseSection";
 import { MotionWrap } from "@/components/shared/MotionWrap";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { siteContent } from "@/content/siteContent";
@@ -7,6 +8,22 @@ import { isLocale } from "@/lib/i18n";
 type PageProps = {
   params: Promise<{ locale: string }>;
 };
+
+function emphasisePhrase(text: string, phrase: string, className: string) {
+  if (!phrase || !text.includes(phrase)) {
+    return text;
+  }
+
+  const [before, after] = text.split(phrase);
+
+  return (
+    <>
+      {before}
+      <strong className={className}>{phrase}</strong>
+      {after}
+    </>
+  );
+}
 
 export default async function BeyondResumePage({ params }: PageProps) {
   const { locale } = await params;
@@ -18,6 +35,11 @@ export default async function BeyondResumePage({ params }: PageProps) {
   const siteData = siteContent[locale];
   const content = siteData.beyondResume;
   const contactContent = siteData.home.contact;
+
+  const movieEmphasis =
+    locale === "zh"
+      ? "让合适的人发现产品，也让产品更容易被理解和使用"
+      : "helping the right people discover a product, and making the product easier to understand and use";
 
   const labels =
     locale === "zh"
@@ -54,6 +76,7 @@ export default async function BeyondResumePage({ params }: PageProps) {
           { id: "creative-things", label: "运营&创意设计" },
           { id: "across-cultures", label: "跨文化交流" },
           { id: "hobbies", label: "我的爱好" },
+          { id: "growth-case", label: "增长案例复盘" },
           { id: "favorites", label: "我最喜欢的一本书和一部电影" },
         ]
       : [
@@ -64,6 +87,7 @@ export default async function BeyondResumePage({ params }: PageProps) {
           { id: "creative-things", label: "Creative Things" },
           { id: "across-cultures", label: "Across Cultures" },
           { id: "hobbies", label: "Hobbies" },
+          { id: "growth-case", label: "Growth Case Review" },
           { id: "favorites", label: "A Book & A Movie I Love" },
         ];
 
@@ -917,6 +941,11 @@ export default async function BeyondResumePage({ params }: PageProps) {
           </MotionWrap>
         </div>
 
+        {/* Growth Case Section */}
+        <MotionWrap>
+          <GrowthCaseSection content={content.growthCase} locale={locale} />
+        </MotionWrap>
+
         {/* Favorites Section */}
         <div id="favorites" className="mt-10 scroll-mt-24">
           <MotionWrap delay={0.24}>
@@ -970,7 +999,9 @@ export default async function BeyondResumePage({ params }: PageProps) {
                   <p className="text-sm font-medium tracking-wide text-[var(--color-sage-deep)] mt-2 mb-5 inline-block border-b border-[var(--color-sage)]/30 pb-1">{content.favorites.movie.director}</p>
                   <div className="space-y-4">
                     {content.favorites.movie.description.split("\n\n").map((para, i) => (
-                      <p key={i} className="text-sm leading-relaxed muted-text">{para}</p>
+                      <p key={i} className="text-sm leading-8 muted-text">
+                        {emphasisePhrase(para, movieEmphasis, "font-semibold text-[var(--color-sage-deep)]")}
+                      </p>
                     ))}
                   </div>
                 </div>

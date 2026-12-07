@@ -56,6 +56,7 @@ type SiteContent = {
         highlight?: string;
         material?: string;
         resourceLink?: { label: string; href: string };
+        caseLink?: { label: string; href: string };
       }[];
     };
     futureMentor: {
@@ -162,6 +163,44 @@ type SiteContent = {
       };
       weaknesses: {
         items: { title: string; text: string }[];
+      };
+    };
+    growthCase: {
+      eyebrow: string;
+      title: string;
+      subtitle: string;
+      role: {
+        label: string;
+        value: string;
+      };
+      expandLabel: string;
+      collapseLabel: string;
+      materialsLabel: string;
+      coreMetrics: { label: string; value: string }[];
+      coreMetricsNote: string;
+      sections: {
+        number: string;
+        question: string;
+        paragraphs: string[];
+      }[];
+      works: {
+        title: string;
+        formatLabel: string;
+        items: { format: string; title: string; image: string }[];
+      };
+      data: {
+        label: string;
+        note: string;
+        metrics: { label: string; value: string }[];
+        footnote: string;
+      };
+      overall: {
+        label: string;
+        metrics: { label: string; value: string }[];
+      };
+      sop: {
+        label: string;
+        href: string;
       };
     };
     favorites: {
@@ -282,6 +321,10 @@ export const siteContent: Record<Locale, SiteContent> = {
             resourceLink: {
               label: "English-learning podcast short-form video SOP",
               href: "https://my.feishu.cn/wiki/Z1wJwqWvyiYRkekb3q1cjPj7nyd?from=from_copylink",
+            },
+            caseLink: {
+              label: "View the full growth case",
+              href: "/beyond-resume#growth-case",
             },
           },
           {
@@ -530,6 +573,96 @@ export const siteContent: Record<Locale, SiteContent> = {
           ],
         },
       },
+      growthCase: {
+        eyebrow: "Growth Case Review",
+        title: "Getting English podcasts in front of the people who need them",
+        subtitle: "A content experiment and stage review from promoting English podcasts on Xiaoyuzhou",
+        role: {
+          label: "My role",
+          value: "Independently explored a low-cost short-form video approach for English-learning podcasts, and documented reusable promotional workflows.",
+        },
+        expandLabel: "Open this growth experiment",
+        collapseLabel: "Fold it away",
+        materialsLabel: "See the materials",
+        coreMetrics: [
+          { label: "Published videos", value: "19" },
+          { label: "Hits", value: "7" },
+          { label: "Cumulative estimated new users", value: "19,000+" },
+          { label: "Estimated CPA", value: "¥0.25" },
+        ],
+        coreMetricsNote:
+          "Video figures are final output data; new users and CPA come from the overall English-track results.",
+        sections: [
+          {
+            number: "01",
+            question: "Why did I try short-form videos?",
+            paragraphs: [
+              "Promotion for English podcasts had relied mainly on talking-head videos, but those were expensive to produce and slow to turn around. I wanted to explore formats that cost less to make and were easier to test repeatedly. A short-form video can present a learning need through a brief opening, the programme cover and a short recommendation. The process is lighter and the template is easy to reuse, so it became one of my main directions to test.",
+            ],
+          },
+          {
+            number: "02",
+            question: "How did I organise the content tests?",
+            paragraphs: [
+              "I began by breaking down the different needs within English learning, then selected and built a library of programmes from within the app. I grouped them by difficulty, language type (English only or bilingual) and topic, and drew on existing examples to try different openings and ways of recommending. The content needs to help users understand quickly who a podcast is for, what it can help them learn and why it is worth listening to.",
+            ],
+          },
+          {
+            number: "03",
+            question: "Which data did I look at during the tests?",
+            paragraphs: [
+              "I grouped likes, saves, comments and shares into an engagement total, and assessed performance alongside spend, estimated acquisitions and cost per acquisition. In one mid-stage review, the 11 published pieces included 2 hits. These two also had higher estimated acquisition figures, and they became an important reference for deciding where to put the next round of effort.",
+            ],
+          },
+          {
+            number: "04",
+            question: "What did I decide to change based on the results?",
+            paragraphs: [
+              "This review helped me identify two formats worth continuing to invest in: hand-gesture dance paired with the programme cover and a short recommendation, and short-form videos that open with a pain-point scene and on-screen text. I also drew out elements to test further from the two hits, including highlighting English test scores at the start and stating clearly in the recommendation who the podcast suits.",
+              "Based on these observations, I listed short-form videos and these two formats as key directions for ongoing promotion of English podcasts, planned to increase investment, and put casual posts and Xiaohongshu image-and-text collections into the next round of testing.",
+            ],
+          },
+          {
+            number: "05",
+            question: "What experience did I keep?",
+            paragraphs: [
+              "I organised the requirements for programme selection, content structure, on-screen text design and material review into a short-form video SOP, so they can be reused in future collaborations and provide a basis for continuing to test new formats.",
+            ],
+          },
+        ],
+        works: {
+          title: "Real examples",
+          formatLabel: "Format",
+          items: [
+            { format: "Hand-gesture dance + programme cover + short recommendation", title: "Listening to podcasts while preparing for IELTS", image: "/images/growth-ielts-podcast.png" },
+            { format: "Pain-point scene with on-screen text + programme recommendation", title: "Listening to English podcasts in fragmented time", image: "/images/growth-fragmented-english.png" },
+          ],
+        },
+        data: {
+          label: "Short-form video mid-stage test",
+          note: "The figures below come from one stage review",
+          metrics: [
+            { label: "Published pieces", value: "11" },
+            { label: "Hits", value: "2" },
+            { label: "Total engagement", value: "187,974" },
+            { label: "Total spend", value: "¥1,960" },
+            { label: "Estimated acquisitions", value: "6,780" },
+            { label: "Estimated CPA", value: "¥0.29" },
+          ],
+          footnote: "Engagement includes likes, saves, comments and shares. Acquisition and cost per acquisition figures are estimates.",
+        },
+        overall: {
+          label: "Overall results for the English track",
+          metrics: [
+            { label: "Cumulative estimated new users", value: "19,000+" },
+            { label: "Estimated CPA", value: "¥0.25" },
+          ],
+        },
+        sop: {
+          label: "View the short-form video SOP",
+          href: "https://my.feishu.cn/wiki/Z1wJwqWvyiYRkekb3q1cjPj7nyd?from=from_copylink",
+        },
+      },
       favorites: {
         title: "A Book & A Movie I Love",
         book: {
@@ -540,7 +673,7 @@ export const siteContent: Record<Locale, SiteContent> = {
         movie: {
           title: "Soul",
           director: "Pete Docter",
-          description: "This Pixar film tells the story of Joe, a middle school music teacher dreaming of becoming a jazz musician. After an accident sends him to the \"Great Before,\" he tries to help a cynical soul, \"22,\" find her spark.\n\nJoe always believed his life would only have meaning once he reached his dream stage. Yet, after achieving it, he felt empty. He eventually realizes that the meaning of life isn't just about finding one \"great purpose\"—it is about enjoying every present moment, like the falling leaves, the taste of pizza, or the rhythm of music. This movie made me rethink the relationship between the \"goal\" and the \"process.\" Goals are important, but enjoying the journey is equally vital. It also validated my career choice: I chose user operations not just to hit a grand target, but because I genuinely enjoy the process of connecting with users, solving real problems, and finding everyday meaning in making experiences better."
+          description: "After Joe finally reaches the stage he has longed for, he still has to work out what gives life meaning. Soul made me ask myself a question: beyond the studies I need to finish right now, what is it that I actually want to do at work, what am I good at, and what can I keep investing myself in?\n\nDuring my clinic observation on the AI traditional Chinese medicine project, I noticed one specific step. After users completed the test and received their report, they still needed help understanding what it said. I helped turn those observations into a service process and suggested talking points. That process showed me that I enjoy talking with people, finding needs in real conversations, getting to the bottom of where an idea comes from, and working with a team to find what can be improved.\n\nIt also reminded me of the interviews I carried out in my social science research and the thematic analysis I learned later: finding common ground and differences within interview transcripts that look scattered, and then putting them back into their specific context to understand the reasons behind them.\n\nIt has also made me more certain about the work I want to do: helping the right people discover a product, and making the product easier to understand and use. Growth and operations goals give me direction, while these specific moments of communication, judgement and improvement are what make me willing to keep investing."
         }
       },
       acrossCultures: {
@@ -661,6 +794,10 @@ export const siteContent: Record<Locale, SiteContent> = {
             resourceLink: {
               label: "英语类播客快剪 SOP",
               href: "https://my.feishu.cn/wiki/Z1wJwqWvyiYRkekb3q1cjPj7nyd?from=from_copylink",
+            },
+            caseLink: {
+              label: "查看完整增长案例",
+              href: "/beyond-resume#growth-case",
             },
           },
           {
@@ -909,6 +1046,95 @@ export const siteContent: Record<Locale, SiteContent> = {
           ],
         },
       },
+      growthCase: {
+        eyebrow: "增长案例复盘",
+        title: "把英语播客推荐给需要它的人",
+        subtitle: "小宇宙英语播客推广中的一次内容测试与阶段复盘",
+        role: {
+          label: "我的职责",
+          value: "独立探索英语播客的低成本快剪获客模式，并沉淀可复用的推广流程。",
+        },
+        expandLabel: "展开这次增长实践",
+        collapseLabel: "收起这份手记",
+        materialsLabel: "看看当时的材料",
+        coreMetrics: [
+          { label: "已发布视频", value: "19 条" },
+          { label: "爆款视频", value: "7 条" },
+          { label: "累计预估拉新", value: "1.9 万+" },
+          { label: "估算 CPA", value: "¥0.25" },
+        ],
+        coreMetricsNote: "视频数为最终产出数据，拉新与 CPA 为英语专项整体成果。",
+        sections: [
+          {
+            number: "01",
+            question: "为什么尝试快剪？",
+            paragraphs: [
+              "英语播客原有推广以口播为主，但是口播视频成本高，制作周期长，我希望进一步探索制作成本较低、便于持续测试的内容形式。快剪可以通过简短的开头、节目封面和推荐语呈现学习需求，制作流程较轻，模板也容易复用，因此成为我的一个重点尝试方向。",
+            ],
+          },
+          {
+            number: "02",
+            question: "我如何组织内容测试？",
+            paragraphs: [
+              "我先拆解英语学习中的不同需求，再筛选并建立对应的站内节目库，按照难度、语言类型（纯英语或中英双语）、话题等标签分类，并参考已有内容案例，尝试不同的开头和推荐方式。内容需要让用户迅速理解：这些播客适合谁，能够帮助自己学习什么，以及为什么值得听。",
+            ],
+          },
+          {
+            number: "03",
+            question: "测试时，我看哪些数据？",
+            paragraphs: [
+              "我将点赞、收藏、评论和转发汇总为互动数据，同时结合花费、预估带量和获客成本评估表现。在一次中期复盘中，已发布的 11 条内容里出现了 2 条爆款，这两条内容的预估带量也较高，成为我判断后续投放方向的重点参考。",
+            ],
+          },
+          {
+            number: "04",
+            question: "根据结果，我决定怎么调整？",
+            paragraphs: [
+              "这次复盘让我初步筛出两种值得持续投入的形式：手势舞搭配节目封面和介绍语，以及用开头痛点场景花字切入的快剪。我也从两条爆款中提炼出后续重点测试的要素，包括在开头突出英语成绩背书，以及在介绍语中明确节目适合的人群。",
+              "基于这些观察，我将快剪以及这两种形式列为英语播客常态化投放的重点方向，计划继续增加投入，同时把随手 PO 和小红书图文合集列入下一轮测试。",
+            ],
+          },
+          {
+            number: "05",
+            question: "哪些经验被留下？",
+            paragraphs: [
+              "我将节目筛选、内容结构、花字设计和素材审核等要求整理为英语快剪 SOP，方便在后续合作中复用，也为继续测试新的内容形式提供基础。",
+            ],
+          },
+        ],
+        works: {
+          title: "真实作品示例",
+          formatLabel: "内容形式",
+          items: [
+            { format: "手势舞＋节目封面＋介绍语", title: "备考雅思听播客", image: "/images/growth-ielts-podcast.png" },
+            { format: "开头痛点场景花字＋节目推荐", title: "碎片化时间听英语播客", image: "/images/growth-fragmented-english.png" },
+          ],
+        },
+        data: {
+          label: "快剪中期测试",
+          note: "以下数据来自一次阶段复盘",
+          metrics: [
+            { label: "已发布内容", value: "11 条" },
+            { label: "爆款内容", value: "2 条" },
+            { label: "总互动", value: "187,974" },
+            { label: "总花费", value: "¥1,960" },
+            { label: "预估带量", value: "6,780" },
+            { label: "估算 CPA", value: "¥0.29" },
+          ],
+          footnote: "互动包含点赞、收藏、评论和转发；带量及获客成本为估算值。",
+        },
+        overall: {
+          label: "英语专项整体成果",
+          metrics: [
+            { label: "累计预估拉新", value: "1.9 万+" },
+            { label: "估算 CPA", value: "¥0.25" },
+          ],
+        },
+        sop: {
+          label: "查看英语快剪 SOP",
+          href: "https://my.feishu.cn/wiki/Z1wJwqWvyiYRkekb3q1cjPj7nyd?from=from_copylink",
+        },
+      },
       favorites: {
         title: "我最喜欢的一本书 & 一部电影",
         book: {
@@ -919,7 +1145,7 @@ export const siteContent: Record<Locale, SiteContent> = {
         movie: {
           title: "《心灵奇旅》",
           director: "彼特·道格特",
-          description: "电影讲述了梦想成为爵士乐手的中学音乐老师乔伊，在意外来到“生之来处”后，试图帮助对人生毫无兴趣的灵魂“22 号”寻找生命意义的故事。\n\n乔伊一直认为，只有登上梦想的舞台人生才有意义。但当他真的实现目标后，却感到了空虚。最终他发现，生命的意义不在于找到那个“伟大的目标”，而在于享受当下的每一个瞬间——比如落叶飘落、披萨的味道、音乐的律动。\n\n这部电影让我重新思考了“目标”与“过程”的关系。目标的确重要，但享受过程同样不可或缺。它也印证了我的职业选择：我选择用户运营，不只是为了某个宏大的目标，更是因为在这个过程中，我能真实地和人打交道，解决具体的问题，并从中感受到真实的快乐与意义。"
+          description: "乔伊终于站上向往的舞台后，仍然需要重新理解生活的意义。《心灵奇旅》让我开始思考：除了我现在要完成的学业，在工作这个场域里面我想做的、擅长的、能让我持续投入到底是什么？\n\n在 AI 中医项目的门诊观察中，我注意到一个具体的环节：用户完成检测、拿到报告之后，仍然需要帮助理解其中的信息。我参与把这些观察整理成服务流程与话术建议。这个过程让我发现，我喜欢和人交流，从真实的交流中发现需求，把一个想法的来源问清楚，再和团队一起寻找可以改进的地方。\n\n这也让我想起自己在社会科学研究中做的访谈，以及后来学习的主题分析：从看似零散的访谈转录稿中找到共性与差异，再把它们放回具体语境，理解背后的原因。\n\n这也让我更确定自己想做的工作：让合适的人发现产品，也让产品更容易被理解和使用。增长与运营的目标给我方向，这些具体的沟通、判断和改进，则让我愿意持续投入。"
         }
       },
       acrossCultures: {

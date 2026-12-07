@@ -47,7 +47,7 @@ export default async function BeyondResumePage({ params }: PageProps) {
   const tocItems =
     locale === "zh"
       ? [
-          { id: "why-sociology", label: "为什么学社会学来做增长和运营" },
+          { id: "why-sociology", label: "为什么学数字社会科学来做增长和运营" },
           { id: "how-i-learn", label: "我如何学习" },
           { id: "team-roles", label: "我在团队中的角色" },
           { id: "strengths-weaknesses", label: "优点与不足" },
@@ -57,7 +57,7 @@ export default async function BeyondResumePage({ params }: PageProps) {
           { id: "favorites", label: "我最喜欢的一本书和一部电影" },
         ]
       : [
-          { id: "why-sociology", label: "Why Sociology, Growth & Operations" },
+          { id: "why-sociology", label: "Why Digital Social Science, Growth & Operations" },
           { id: "how-i-learn", label: "How I Learn" },
           { id: "team-roles", label: "The Role I Play in a Team" },
           { id: "strengths-weaknesses", label: "Strengths & Weaknesses" },
@@ -699,7 +699,8 @@ export default async function BeyondResumePage({ params }: PageProps) {
                         </div>
 
                         <div className="mt-8 inline-flex max-w-[33rem] rounded-[22px] border border-[rgba(170,149,122,0.18)] bg-[rgba(248,240,231,0.82)] px-5 py-4 text-[15px] leading-7 text-[rgb(112,84,57)] shadow-[inset_0_1px_0_rgba(255,255,255,0.72)]">
-                          {content.acrossCultures.note}
+                          <p className="serif-heading mb-2 text-2xl font-semibold">Think Locally, Grow Globally.</p>
+                          <p>{content.acrossCultures.note}</p>
                         </div>
                       </div>
 

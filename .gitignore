@@ -4,6 +4,9 @@ node_modules
 out
 dist
 
+# 由 Next.js dev 自动生成
+AGENTS.md
+
 .DS_Store
 
 npm-debug.log*

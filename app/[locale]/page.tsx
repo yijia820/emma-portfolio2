@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Brain, Database, Globe, Sparkles } from "lucide-react";
+import { ArrowRight, Brain, Database, Globe, Sparkles } from "lucide-react";
 import { notFound } from "next/navigation";
 import { MentorLetterSection } from "@/components/home/MentorLetterSection";
 import { MotionWrap } from "@/components/shared/MotionWrap";
@@ -72,7 +72,7 @@ export default async function HomePage({ params }: PageProps) {
                 ))}
               </div>
 
-              <div className="pt-1">
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
                   href="#future-mentor-letter"
                   className="group inline-flex items-center gap-3 rounded-full border border-[rgba(143,160,138,0.18)] bg-[rgba(255,251,246,0.88)] px-4 py-2.5 text-sm text-[var(--color-ink)] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[rgba(143,160,138,0.3)] hover:bg-[rgba(255,251,246,0.98)]"
@@ -101,6 +101,13 @@ export default async function HomePage({ params }: PageProps) {
                     <path d="m19 12-7 7-7-7" />
                   </svg>
                 </a>
+                <Link
+                  href={`/${locale}/beyond-resume#across-cultures`}
+                  className="inline-flex items-center gap-3 rounded-full border border-[rgba(143,160,138,0.18)] bg-[rgba(255,251,246,0.88)] px-4 py-2.5 text-sm text-[var(--color-ink)] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[rgba(143,160,138,0.3)]"
+                >
+                  <span className="grid size-8 place-items-center rounded-full bg-[rgba(227,204,166,0.22)] text-[var(--color-sage-deep)]"><Globe size={16} aria-hidden /></span>
+                  {locale === "zh" ? "我的跨文化经历" : "Across Cultures"}
+                </Link>
               </div>
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -150,10 +157,10 @@ export default async function HomePage({ params }: PageProps) {
                 <div className="relative rounded-md border border-[rgba(143,160,138,0.2)] bg-[rgba(255,251,246,0.96)] px-3 py-2 shadow-sm backdrop-blur-md -rotate-3">
                   <div className="absolute -top-1 left-1/2 h-1.5 w-4 -translate-x-1/2 rounded-full bg-[rgba(227,204,166,0.8)] opacity-60" />
                   <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--color-sage-deep)]">
-                    English
+                    {content.hero.floatingCards[2].label}
                   </p>
                   <p className="mt-0.5 text-sm font-semibold text-[var(--color-ink)]">
-                    IELTS 7.5
+                    {content.hero.floatingCards[2].value}
                   </p>
                 </div>
                 <span className="font-mono text-[10px] text-[var(--color-muted)] opacity-60 -rotate-3">
@@ -200,7 +207,7 @@ export default async function HomePage({ params }: PageProps) {
           </svg>
         </div>
         <MotionWrap>
-          <SectionHeading eyebrow={content.snapshot.eyebrow} title={content.snapshot.title} description={content.snapshot.description} />
+          <SectionHeading eyebrow={content.snapshot.eyebrow} title={content.snapshot.title} />
         </MotionWrap>
 
         <div className="absolute left-1/2 top-40 bottom-10 w-px bg-[rgba(143,160,138,0.2)] hidden md:block" style={{ backgroundImage: 'linear-gradient(to bottom, transparent 50%, rgba(143,160,138,0.2) 50%)', backgroundSize: '1px 12px' }} />
@@ -230,7 +237,8 @@ export default async function HomePage({ params }: PageProps) {
                 <p className="text-xl font-semibold text-[var(--color-ink)] md:text-2xl mt-1 tracking-tight">
                   {item.value}
                 </p>
-                <p className="mt-2 text-sm leading-6 muted-text">{item.detail}</p>
+                <p className="mt-2 whitespace-pre-line text-sm leading-6 muted-text">{item.detail}</p>
+                {item.distinction && <p className="mt-3 border-t border-[var(--color-border)] pt-3 font-medium">{item.distinction}</p>}
               </div>
             </MotionWrap>
           ))}
@@ -357,7 +365,7 @@ export default async function HomePage({ params }: PageProps) {
                         ))}
                       </ul>
 
-                      {(locale === "zh" ? group.title === "语言与沟通" : group.title === "Language & Communication") && (
+                      {group.section === "across-cultures" && (
                         <div className="mt-6">
                           <Link
                             href={`/${locale}/beyond-resume#across-cultures`}
@@ -382,7 +390,7 @@ export default async function HomePage({ params }: PageProps) {
                         </div>
                       )}
 
-                      {(locale === "zh" ? group.title === "内容与视觉表达" : group.title === "Content & Visual Expression") && (
+                      {group.section === "creative-things" && (
                         <div className="mt-6">
                           <Link
                             href={`/${locale}/beyond-resume#creative-things`}
@@ -448,11 +456,27 @@ export default async function HomePage({ params }: PageProps) {
                   <div className="space-y-5 text-[15px] leading-relaxed muted-text">
                     <p>{item.context}</p>
                     <p>{item.whatIDid}</p>
-                    <div className="rounded-xl border border-[rgba(143,160,138,0.12)] bg-[rgba(245,240,232,0.6)] p-5 relative mt-6">
+                    {item.highlight && <div className="rounded-xl border border-[rgba(143,160,138,0.12)] bg-[rgba(245,240,232,0.6)] p-5 relative mt-6">
                       <div className="absolute top-0 left-0 w-1 h-full bg-[var(--color-sage)] opacity-30 rounded-l-xl" />
                       <p className="font-semibold text-[var(--color-ink)] text-sm tracking-widest uppercase mb-2">{locale === "zh" ? "成果" : "Results"}</p>
                       <p className="mt-1 text-[var(--color-ink)] font-medium opacity-90">{item.highlight}</p>
-                    </div>
+                    </div>}
+                    {item.resourceLink && (
+                      <div>
+                        <a
+                          href={item.resourceLink.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="group/link inline-flex items-center gap-2 text-sm font-medium text-[var(--color-sage-deep)] transition-colors hover:text-[var(--color-ink)]"
+                        >
+                          {item.resourceLink.label}
+                          <ArrowRight
+                            className="size-4 transition-transform group-hover/link:translate-x-0.5"
+                            aria-hidden
+                          />
+                        </a>
+                      </div>
+                    )}
                   </div>
                 </article>
               </div>

@@ -4,7 +4,6 @@ type HeroContent = {
   greeting: string;
   name: string;
   tagline: string;
-  intro: string;
   resumeLabel: string;
   emailLabel: string;
   floatingCards: { label: string; value: string }[];
@@ -14,6 +13,7 @@ type SnapshotItem = {
   label: string;
   value: string;
   detail: string;
+  distinction?: string;
 };
 
 type SiteContent = {
@@ -41,7 +41,7 @@ type SiteContent = {
       eyebrow: string;
       title: string;
       description: string;
-      groups: { title: string; tools: string[] }[];
+      groups: { title: string; tools: string[]; section?: "across-cultures" | "creative-things" }[];
     };
     featuredOutputs: {
       eyebrow: string;
@@ -54,7 +54,8 @@ type SiteContent = {
         context: string;
         whatIDid: string;
         highlight?: string;
-        material: string;
+        material?: string;
+        resourceLink?: { label: string; href: string };
       }[];
     };
     futureMentor: {
@@ -214,57 +215,55 @@ export const siteContent: Record<Locale, SiteContent> = {
       hero: {
         greeting: "Hi, I'm",
         name: "Yijia Sun",
-        tagline: "Thank you for visiting my website.\nThis site has two parts, Home and Beyond Resume. They focus on different things, but to me both matter. Feel free to explore. I hope this site helps me step off the page, feel more real, and say hi to you properly.",
-        intro:
-          "I care about how people think in specific situations, what they need, and where problems begin to appear. I hope to turn that understanding into clearer judgment, smoother experiences, and work that can genuinely move forward. My background in sociology, especially digital social science, has deeply shaped both my user insight and my ability to collaborate with people. It also pushes me to keep up with emerging technologies and learn how to use AI to explore and solve problems.",
+        tagline: "Welcome to my personal website!\nMy academic background is in Digital Social Science, with practical experience in user growth, content marketing, user research and AI product development. I enjoy starting with genuine user needs, understanding problems through research, testing ideas with data, and translating these insights into practical product and operational strategies.\nThis website brings together my professional experiences, cross-cultural journeys and reflections beyond my CV. I hope it gives you a fuller picture of who I am and allows me to say hi beyond the printed page.",
         resumeLabel: "Download Resume",
         emailLabel: "Email Me",
         floatingCards: [
-          { label: "GPA", value: "3.89 / 4.00" },
+          { label: "GPA", value: "3.90 / 4.00" },
           { label: "Rank", value: "1st in Major" },
-          { label: "English", value: "IELTS 7.5" },
+          { label: "English", value: "IELTS 8.0" },
         ],
       },
       snapshot: {
         eyebrow: "Snapshot",
-        title: "A quick view of what I have built so far.",
-        description: "This section stays concise for now. We can refine each stat card with you next.",
+        title: "What I've Achieved",
+        description: "",
         items: [
-          { label: "Academic", value: "GPA 3.89 / 4.00", detail: "Ranked 1st in major." },
-          { label: "Recognition", value: "First-class Scholarship for Two Consecutive Years", detail: "2024-2025 · 2025-2026." },
-          { label: "Language", value: "IELTS 7.5", detail: "English used comfortably in daily work communication." },
-          { label: "Projects", value: "5+ project experiences", detail: "Across user insight, product thinking, and execution." },
+          { label: "Academic", value: "GPA 3.90 / 4.00", detail: "Ranked first in Digital Social Science." },
+          { label: "Recognition", value: "First-class Scholarship for Two Consecutive Years", detail: "2024-2025 · 2025-2026", distinction: "Second Prize, 11th China Data Journalism Competition" },
+          { label: "Language", value: "IELTS 8.0", detail: "Listening 8.5　Speaking 7.5\nMy courses are taught entirely in English, and I am comfortable working in English." },
+          { label: "Projects", value: "6+ project experiences", detail: "Across user insight, product thinking, and execution." },
         ],
       },
       whatIBring: {
         eyebrow: "What I Bring",
-        title: "Three strengths I want the site to communicate clearly.",
-        description: "Working draft only. We will confirm each card one by one before finalizing it.",
+        title: "What I Bring",
+        description: "My three core strengths",
         cards: [
           {
             title: "User Insight",
-            text: "My background in sociology has given me strong training in surveys, interviews, focus groups, observation, and both qualitative and quantitative analysis. I pay attention to how users move through real situations, where friction appears, and what kind of improvement is truly useful to them. In project work, I try to stay close to real people and real contexts, then turn that understanding into suggestions that can actually be applied.",
+            text: "My social science training taught me to study people in context. I use surveys, in-depth interviews, observation and social media content analysis to understand what different groups need, what motivates them and what gets in the way of a decision. In growth projects, that research informs which product benefits I highlight, which audiences I reach and what I recommend changing in the product itself.",
           },
           {
             title: "Data Sense",
-            text: "I have solid analytical ability and I am good at turning data into practical judgment. In past projects, I have combined competitor research, user behavior signals, and growth analysis to help teams find clearer directions and more effective actions. I am comfortable with tools such as Python, SQL, and SPSS, but more importantly, I use methods like word frequency and sentiment analysis to understand what kinds of user changes and decision opportunities the data is really pointing to.",
+            text: "I combine quantitative and qualitative analysis, using tools including Python, SQL, Excel and Tableau. At Xiaoyuzhou, I compared engagement, acquisition costs and conversion rates to identify promising content and refine subsequent campaigns. I use data to test business assumptions, then look at what people were doing and in what context to understand why a metric changed and what to try next.",
           },
           {
             title: "Collaboration",
-            text: "I write and communicate well, and I have strong execution. In team settings, I try to connect user insight, product thinking, and execution needs, while actively bringing information together and coordinating resources so work can move from discussion into action. Whether I am working with product, operations, or technical teammates, I aim to communicate clearly and reliably, and help things keep moving forward.",
+            text: "I turn complex information into clear plans, whether I am approaching creators, discussing commercial terms, writing content briefs or coordinating work across teams. Studying and working with people from different cultures has made me more attentive to how others express themselves and the context behind their words. I adapt to different teams and audiences, and bring the right people and resources together to put ideas into practice.",
           },
         ],
       },
       skills: {
         eyebrow: "Skills",
-        title: "Tools and methods I use in study and project work.",
-        description: "These groups are easy to edit later. We can add, remove, or reorder tools after you confirm them.",
+        title: "What I Use",
+        description: "",
         groups: [
-          { title: "Research & User Understanding", tools: ["Surveys", "1-on-1 interviews", "Focus groups", "Qualitative analysis", "Quantitative testing", "User observation"] },
-          { title: "Data & Analysis", tools: ["Excel", "Python", "SQL", "RStudio", "SPSS", "Jamovi", "MAXQDA", "Tableau"] },
-          { title: "Language & Communication", tools: ["IELTS 7.5", "Fluent English", "Cross-cultural communication"] },
-          { title: "Content & Visual Expression", tools: ["Canva", "CapCut", "Photoshop", "Presentation design"] },
-          { title: "AI-assisted Workflow", tools: ["ChatGPT", "NotebookLM", "Gemini", "Trae", "Youmind", "Coze"] },
+          { title: "Research & User Understanding", tools: ["Surveys", "One-to-one interviews", "Focus groups", "Qualitative and quantitative analysis", "User observation", "Audience segmentation", "Competitor research"] },
+          { title: "Data & Analysis", tools: ["Excel", "Python", "SQL", "RStudio", "SPSS", "Jamovi", "MAXQDA", "Tableau", "Text analysis and LDA"] },
+          { title: "Language & Communication", section: "across-cultures", tools: ["IELTS 8.0", "Listening 8.5　Speaking 7.5", "English-medium education", "Professional working English", "Cross-cultural communication"] },
+          { title: "Content Marketing & Visual Communication", section: "creative-things", tools: ["Canva", "CapCut", "Photoshop", "PowerPoint design", "Content planning and creative briefs", "Creator Marketing Platforms: Ocean Engine Xingtu and Xiaohongshu Pugongying"] },
+          { title: "AI-assisted Workflow", tools: ["ChatGPT", "NotebookLM", "Gemini", "TRAE", "YouMind", "Codex"] },
           { title: "Collaboration Tools", tools: ["Office (PowerPoint, Excel, etc.)", "Feishu", "DingTalk"] },
         ],
       },
@@ -274,6 +273,17 @@ export const siteContent: Record<Locale, SiteContent> = {
         description: "Each card stays concise on the homepage, with a fuller version available on the Outputs page.",
         cta: "View All Outputs",
         items: [
+          {
+            title: "User Growth through Content Marketing",
+            meta: "Xiaoyuzhou Podcast App | Growth Marketing | Jun 2026 – Aug 2026",
+            context: "Supported user acquisition beyond the app through creator partnerships, content promotion and performance analysis on Douyin and Xiaohongshu.",
+            whatIDid: "Contributed to the expansion of podcast promotion in the civil service exam category, independently explored a low-cost short-form video approach for English-learning podcasts, and documented reusable promotional workflows.",
+            highlight: "Worked with 45 creators on 74 promotional posts, bringing in an estimated 38,000+ new users at an estimated cost of ¥0.35 per acquisition.",
+            resourceLink: {
+              label: "English-learning podcast short-form video SOP",
+              href: "https://my.feishu.cn/wiki/Z1wJwqWvyiYRkekb3q1cjPj7nyd?from=from_copylink",
+            },
+          },
           {
             title: "AI Agent Platform Early-stage Strategy",
             meta: "AI职小盒 · Growth Operations · Jan 2026 - Mar 2026",
@@ -386,7 +396,7 @@ export const siteContent: Record<Locale, SiteContent> = {
         intro: "Through these two internships, I have accumulated abilities in both growth strategy design and user experience optimization. But this is far from enough for me:",
       },
       howIWork: {
-        title: "You might ask, why does a Sociology student want to do Growth and Operations?",
+        title: "Why does a Digital Social Science student want to work in growth and operations?",
         intro: "Actually, I believe sociology and user operations are highly compatible. This is not a limitation, but my advantage.",
         points: [
           {
@@ -454,7 +464,7 @@ export const siteContent: Record<Locale, SiteContent> = {
               text: "I research practical strategies used by different companies and extract actionable methods.",
               hasCase: true,
               caseStudy: {
-                title: "A Brand I Love: Babycare — Human-centric Long-termism",
+                title: "A Brand: Babycare — Human-centric Long-termism",
                 background: "Fierce competition in the maternal and infant market.",
                 strategy: [
                   "Product Development: Starting from 'meeting all the needs of a specific group' (building a demographic brand rather than a category brand).",
@@ -537,12 +547,13 @@ export const siteContent: Record<Locale, SiteContent> = {
         eyebrow: "Across Cultures",
         title: "Across Cultures",
         intro: [
-          "I have studied, exchanged, and lived in Hong Kong, Singapore, France, and the UK. Through these experiences, I also gained friendships that I believe I will treasure for life.",
-          "These experiences made me realize that what really matters in cross-cultural communication is often not just switching languages, but understanding the other person's cultural context, including what feels proactive and what feels polite.",
-          "So when I work with people from different backgrounds, I tend to prepare in advance, think from their perspective, and understand their ways of expression and cultural habits first. For any global-facing business, my advantage is not only English ability, but also my adaptability to different contexts, users, and teams."
+          "I have studied, taken part in exchanges or lived in Hong Kong, Singapore, France and the UK. I worked in cross-cultural teams during my exchange at Hong Kong Baptist University and at summer school at the National University of Singapore. At international academic gatherings in Hong Kong and South Korea, I took part in discussions in English about my field.",
+          "Sharing a language does not mean sharing a perspective. People can express themselves differently, hold different values, act differently and interpret the same situation in quite distinct ways. To communicate well, I need to understand the social and cultural context behind those differences.",
+          "This shapes how I think about Chinese brands entering markets abroad. Localisation starts with how people live, their cultural habits and what they actually need. Those insights should inform product design, user research, content, channel selection and marketing, so that the product makes sense in the local market.",
+          "I also use YouTube, Instagram, TikTok, X and Reddit to follow how people tell stories, interact in communities and use the internet across cultures."
         ],
-        note: "What I bring is not only English, but also adaptability across people and contexts.",
-        places: ["Hong Kong", "Singapore", "France", "UK"]
+        note: "Start with genuine local user needs and embed localisation throughout the product and marketing process.",
+        places: ["Hong Kong", "Singapore", "France", "UK", "South Korea"]
       },
       hobbies: {
         title: "A Few Things I Genuinely Enjoy",
@@ -583,25 +594,24 @@ export const siteContent: Record<Locale, SiteContent> = {
       hero: {
         greeting: "Hi，这里是",
         name: "孙艺嘉",
-        tagline: "感谢访问我的个人网站！\n这个网站包括首页和简历之外两部分，两部分侧重不同，但我觉得都很重要，您可以自由浏览，希望通过这个网站，我能更真实立体地跃出纸面，向您 say hi。",
-        intro: "我在意人在具体情境里怎么想、需要什么、又会在哪些地方遇到问题。\n\n我希望把这些理解转化为更清晰的判断、更顺畅的体验，以及真正能往前推进的工作。社会学的背景不仅让我习惯用更立体的视角去观察用户与协作网络，也驱使着我不断去拥抱前沿技术，比如学会如何借助 AI 更好地探索并解决问题。",
+        tagline: "欢迎访问我的个人网站！\n我的专业是数字社会科学，有用户增长、内容投放、用户研究及 AI 产品实践经历。我喜欢从真实的用户需求出发，通过研究理解问题，通过数据验证想法，再将这些发现转化为具体的产品与运营策略。\n这个网站记录了我的专业实践、跨文化经历和一些简历之外的思考。希望通过这里，我能更真实、立体地跃出纸面，向您 say hi。",
         resumeLabel: "下载简历",
         emailLabel: "邮件联系",
         floatingCards: [
-          { label: "GPA", value: "3.89 / 4.00" },
+          { label: "GPA", value: "3.90 / 4.00" },
           { label: "排名", value: "专业第 1" },
-          { label: "英语", value: "IELTS 7.5" },
+          { label: "英语", value: "IELTS 8.0" },
         ],
       },
       snapshot: {
         eyebrow: "概览",
-        title: "What I Achieve",
-        description: "学业表现与关键项目经历的简要概括。",
+        title: "What I've Achieved",
+        description: "",
         items: [
-          { label: "学业表现", value: "GPA 3.89 / 4.00", detail: "专业排名第 1。" },
-          { label: "奖项荣誉", value: "连续两年获得一等奖学金", detail: "2024-2025 · 2025-2026" },
-          { label: "语言能力", value: "IELTS 7.5", detail: "英语可作为日常工作语言使用。" },
-          { label: "项目经历", value: "5+ 个项目实践", detail: "覆盖用户洞察、产品思考与执行推进。" },
+          { label: "学业表现", value: "GPA 3.90 / 4.00", detail: "专业排名第 1。" },
+          { label: "奖项荣誉", value: "连续两年获得一等奖学金", detail: "2024-2025 · 2025-2026", distinction: "第十一届中国数据新闻大赛全国二等奖" },
+          { label: "语言能力", value: "IELTS 8.0", detail: "听力 8.5　口语 7.5\n日常全英文授课环境，英语可作为日常工作语言。" },
+          { label: "项目经历", value: "6+ 个项目实践", detail: "覆盖用户洞察、产品思考与执行推进。" },
         ],
       },
       whatIBring: {
@@ -611,15 +621,15 @@ export const siteContent: Record<Locale, SiteContent> = {
         cards: [
           {
             title: "懂用户",
-            text: "社会学背景让我系统接触过问卷、访谈、焦点小组、用户观察，以及定性和定量分析方法。我会关注用户在真实情境中的完整路径，留意问题具体出现在哪里，也会进一步判断什么样的优化对他们来说才是真正有用的。在做项目时，我希望自己既能贴近人和情境去理解问题，也能把这些理解转化成可以落地的建议。",
+            text: "社会科学的专业训练让我习惯从真实情境出发理解用户。我熟悉问卷、深度访谈、用户观察及社交媒体内容分析，能够识别不同人群的需求、行为动机与决策障碍。在增长实践中，我也会将用户洞察转化为内容利点、人群策略和产品优化方向，让产品价值与用户需求形成更有效的连接。",
           },
           {
             title: "懂数据",
-            text: "我具备扎实的数据分析能力，也擅长把数据转化为实际判断。在过往项目中，我会结合竞品研究、用户行为线索和增长分析，帮助团队找到更清晰的方向和更有效的动作。我熟悉 Python、SQL、SPSS 等工具，但比工具本身更重要的是，我会通过词频、情感分析等方式去判断数据背后真正反映了什么样的用户变化和决策机会。",
+            text: "我具备定量与定性相结合的分析能力，熟悉 Python、SQL、Excel、Tableau 等工具。在小宇宙的增长投放实践中，我通过内容互动、获客成本及转化表现评估推广效果，识别高潜素材并迭代内容策略。我习惯用数据验证业务假设，结合用户行为和具体场景理解指标变化，为策略优化提供依据。",
           },
           {
             title: "懂沟通",
-            text: "我擅长写作沟通，并且执行力强。在团队合作里，我会把用户洞察、产品思路和执行需求尽量衔接起来，主动整合信息、协调资源，让工作从讨论真正走向落地。无论面对产品、运营还是技术伙伴，我都能够进行清晰可靠的沟通，真正推动事情往前走。",
+            text: "我擅长将复杂的信息转化为清晰、可执行的方案，具备达人建联、商务沟通、内容 Brief 制定及跨团队协作的实践经验。不同文化环境中的学习与交流经历，也让我更加关注沟通对象的文化语境与表达习惯。我能够适应多元的团队和用户环境，主动协调资源，推动想法从策略讨论走向实际落地。",
           },
         ],
       },
@@ -628,11 +638,11 @@ export const siteContent: Record<Locale, SiteContent> = {
         title: "What I Use",
         description: "",
         groups: [
-          { title: "研究与用户理解", tools: ["问卷", "一对一访谈", "焦点小组", "定性分析", "定量测试", "用户观察"] },
-          { title: "数据与分析", tools: ["Excel", "Python", "SQL", "RStudio", "SPSS", "Jamovi", "MAXQDA", "Tableau"] },
-          { title: "语言与沟通", tools: ["IELTS 7.5", "英语流利", "跨文化沟通"] },
-          { title: "内容与视觉表达", tools: ["Canva", "剪映", "Photoshop", "PowerPoint 设计"] },
-          { title: "AI 辅助工作流", tools: ["ChatGPT", "NotebookLM", "Gemini", "Trae", "Youmind", "Coze"] },
+          { title: "研究与用户理解", tools: ["问卷调查", "一对一访谈", "焦点小组", "定性与定量分析", "用户观察", "人群细分", "竞品研究"] },
+          { title: "数据与分析", tools: ["Excel", "Python", "SQL", "RStudio", "SPSS", "Jamovi", "MAXQDA", "Tableau", "文本分析与 LDA"] },
+          { title: "语言与沟通", section: "across-cultures", tools: ["IELTS 8.0", "听力 8.5　口语 7.5", "日常全英文授课环境", "英语工作能力", "跨文化沟通"] },
+          { title: "内容营销与视觉表达", section: "creative-things", tools: ["Canva", "剪映", "Photoshop", "PowerPoint 设计", "内容策划与 Brief 制定", "巨量星图", "小红书蒲公英"] },
+          { title: "AI 辅助工作流", tools: ["ChatGPT", "NotebookLM", "Gemini", "TRAE", "YouMind", "Codex"] },
           { title: "协作工具", tools: ["Office（PowerPoint、Excel 等）", "飞书", "钉钉等"] },
         ],
       },
@@ -642,6 +652,17 @@ export const siteContent: Record<Locale, SiteContent> = {
         description: "",
         cta: "查看全部成果",
         items: [
+          {
+            title: "内容驱动的用户增长与获客优化",
+            meta: "小宇宙播客 APP｜增长投放｜2026.06 – 2026.08",
+            context: "围绕 App 站外用户增长，负责抖音、小红书渠道的达人合作、内容投放与效果复盘。",
+            whatIDid: "参与考公播客垂类拓展，独立探索英语播客低成本快剪获客模式，并沉淀可复用的推广 SOP。",
+            highlight: "与 45 位达人合作，投放 74 条内容，累计预估拉新 3.8 万+，估算 CPA 为 ¥0.35。",
+            resourceLink: {
+              label: "英语类播客快剪 SOP",
+              href: "https://my.feishu.cn/wiki/Z1wJwqWvyiYRkekb3q1cjPj7nyd?from=from_copylink",
+            },
+          },
           {
             title: "AI Agent 平台早期策略",
             meta: "AI 职小盒｜增长运营｜2026.01 - 2026.03",
@@ -754,7 +775,7 @@ export const siteContent: Record<Locale, SiteContent> = {
         intro: "通过这两段实习，我既积累了增长策略设计的能力，又积累了用户体验优化的能力，但这对我来说还远远不够：",
       },
       howIWork: {
-        title: "你可能会问，为什么学社会学想来做增长和运营？",
+        title: "你可能会问，为什么学数字社会科学想来做增长和运营？",
         intro: "其实我认为，社会学和用户运营是高度契合的，**这不是我的限制，而是我的优势**。",
         points: [
           {
@@ -822,7 +843,7 @@ export const siteContent: Record<Locale, SiteContent> = {
               text: "研究不同公司的实战策略，提炼可借鉴的方法论。",
               hasCase: true,
               caseStudy: {
-                title: "分享一个我喜欢的品牌 Babycare — 以人为本的长期主义",
+                title: "分享一个品牌 Babycare — 以人为本的长期主义",
                 background: "母婴品牌红海竞争",
                 strategy: [
                   "产品开发：从“满足一类人的所有需求”出发（人群品牌而非品类品牌）",
@@ -905,12 +926,13 @@ export const siteContent: Record<Locale, SiteContent> = {
         eyebrow: "Across Cultures",
         title: "跨文化交流",
         intro: [
-          "我在香港、新加坡、法国和英国都有过学习、交流和生活经历，也在这些经历中收获了值得珍藏一生的友情。",
-          "这些经历让我感受到，跨文化沟通中真正重要的往往不止是语言的切换，更是需要理解对方的文化语境，比如什么算主动，什么算礼貌。",
-          "所以在和不同背景的人合作时，我会更习惯提前准备了解，多换位思考，也更愿意先理解对方的表达方式和文化习惯。因此，对于任何出海业务来说，我的优势不只是英语能力，也包括对不同语境、不同用户和不同团队的适应力。"
+          "我曾在香港、新加坡、法国和英国学习、交流或生活，在香港浸会大学交换和新加坡国立大学暑校期间参与跨文化小组合作，也曾在香港和韩国的国际学术交流中使用英语进行专业讨论。",
+          "这些经历让我意识到，即使使用同一种语言，人们的表达习惯、价值观念、行为方式和对同一事物的理解也可能存在很大差异。有效的跨文化沟通需要理解对方所处的社会与文化语境。",
+          "这也影响了我对中国品牌出海的理解。真正的本地化需要贯穿产品设计、用户研究、内容传播、渠道选择和市场营销的各个环节，从当地用户的生活方式、文化习惯和真实需求出发，建立产品与当地市场之间的连接。",
+          "平时，我也会使用 YouTube、Instagram、TikTok、X 和 Reddit，关注不同文化背景下的内容表达、社群互动和互联网使用习惯。"
         ],
-        note: "我能带去的，不只是英语能力，还有对不同语境、不同用户和不同团队的适应力。",
-        places: ["香港", "新加坡", "法国", "英国"]
+        note: "从当地用户的真实需求出发，让本地化贯穿产品与市场的每一个环节。",
+        places: ["香港", "新加坡", "法国", "英国", "韩国"]
       },
       hobbies: {
         title: "我的爱好",
